@@ -13,8 +13,10 @@ const packageJson = JSON.parse(readFileSync(join(packageDirectory, 'package.json
 const loader = readFileSync(join(packageDirectory, 'index.js'), 'utf8');
 
 assert.match(loader, /const packageVersion = require\('\.\/package\.json'\)\.version/);
-assert.equal(loader.includes(`bindingPackageVersion !== '${packageJson.version}'`), false);
-assert.equal(loader.includes(`expected ${packageJson.version} but got`), false);
+assert.ok(loader.includes('__napiStripBuildMetadata(bindingPackageVersion) !== packageVersion'));
+const version = packageJson.version.split('+')[0];
+assert.equal(loader.includes(`!== '${version}'`), false);
+assert.equal(loader.includes(`expected ${version} but got`), false);
 
 for (const entry of readdirSync(join(packageDirectory, 'npm'), { withFileTypes: true })) {
   if (!entry.isDirectory()) {

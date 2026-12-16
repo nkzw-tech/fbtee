@@ -70,14 +70,14 @@ jobs:
           # Keep this exact version aligned with rust-toolchain.toml. Otherwise
           # rustup can install cross-target libraries for a newer patch release
           # while Cargo uses the repository override.
-          toolchain: '1.99.1'
+          toolchain: '1.100.1'
           targets: ${{ matrix.settings.target }}
 
       - name: Install Zig
         if: ${{ contains(matrix.settings.target, 'linux') }}
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.15.2
+          version: 0.17.1
 
       - name: Install cargo-zigbuild
         if: ${{ contains(matrix.settings.target, 'linux') }}

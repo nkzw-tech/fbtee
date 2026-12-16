@@ -25,8 +25,8 @@
     "@nkzw/eslint-plugin-fbtee": "workspace:*",
     "@nkzw/fbtee-compiler": "workspace:*",
     "@nkzw/vite-plugin-fbtee": "workspace:*",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "invariant": "^2.2.4",
-    "vite": "^8.3.8"
+    "vite": "^8.4.3"
   }
 }

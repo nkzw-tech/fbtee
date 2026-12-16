@@ -3,15 +3,18 @@ const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.me
 const loaderPath = new URL('../index.js', import.meta.url);
 let loader = readFileSync(loaderPath, 'utf8');
 
-const generatedVersionCheck = `bindingPackageVersion !== '${packageJson.version}'`;
-const generatedMessage = `expected ${packageJson.version} but got`;
+const version = packageJson.version.split('+')[0];
+const versionDeclaration = "const packageVersion = require('./package.json').version.split('+')[0]";
+const generatedVersionCheck = `__napiStripBuildMetadata(bindingPackageVersion) !== '${version}'`;
+const normalizedVersionCheck = '__napiStripBuildMetadata(bindingPackageVersion) !== packageVersion';
+const generatedMessage = `expected ${version} but got`;
 const generatedVersionCheckCount = loader.split(generatedVersionCheck).length - 1;
 const generatedMessageCount = loader.split(generatedMessage).length - 1;
 
 if (generatedVersionCheckCount === 0) {
   if (
-    loader.includes("const packageVersion = require('./package.json').version;") &&
-    loader.includes('bindingPackageVersion !== packageVersion') &&
+    loader.includes(versionDeclaration) &&
+    loader.includes(normalizedVersionCheck) &&
     loader.includes('expected ${packageVersion} but got')
   ) {
     process.exit(0);
@@ -32,11 +35,8 @@ if (!loader.includes(requireDeclaration)) {
 }
 
 loader = loader
-  .replace(
-    requireDeclaration,
-    `${requireDeclaration}\nconst packageVersion = require('./package.json').version`,
-  )
-  .replaceAll(generatedVersionCheck, 'bindingPackageVersion !== packageVersion')
+  .replace(requireDeclaration, `${requireDeclaration}\n${versionDeclaration}`)
+  .replaceAll(generatedVersionCheck, normalizedVersionCheck)
   .replaceAll(generatedMessage, 'expected ${packageVersion} but got');
 
 writeFileSync(loaderPath, loader);

@@ -54,8 +54,8 @@
   },
   "devDependencies": {
     "@jridgewell/trace-mapping": "^0.3.31",
-    "@napi-rs/cli": "^3.10.12",
-    "oxc-transform": "^0.159.0"
+    "@napi-rs/cli": "^3.12.0",
+    "oxc-transform": "^0.163.0"
   },
   "optionalDependencies": {
     "@nkzw/oxc-transform-fbtee-binding-darwin-arm64": "workspace:*",

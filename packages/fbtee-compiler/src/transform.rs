@@ -4390,8 +4390,12 @@ fn parse_call_options(
 fn property_key_string(x: &PropertyKey<'_>) -> Option<String> {
     match x {
         PropertyKey::StaticIdentifier(x) => Some(x.name.to_string()),
-        PropertyKey::StringLiteral(x) => Some(x.value.as_str()?.to_string()),
-        PropertyKey::NumericLiteral(x) => Some(x.value.to_js_string()),
+        PropertyKey::StaticStringLiteral(x) | PropertyKey::StringLiteral(x) => {
+            Some(x.value.as_str()?.to_string())
+        }
+        PropertyKey::StaticNumericLiteral(x) | PropertyKey::NumericLiteral(x) => {
+            Some(x.value.to_js_string())
+        }
         _ => None,
     }
 }
@@ -5189,6 +5193,18 @@ mod tests {
         )
         .unwrap_err();
         assert!(error.contains("re-use incompatible enums"), "{error}");
+    }
+
+    #[test]
+    fn literal_and_computed_enum_keys_produce_the_same_hash() {
+        for keys in ["'a-b': 'Alpha', 2: 'Two'", "['a-b']: 'Alpha', [2]: 'Two'"] {
+            let output = transform(
+                &format!("const x = fbt(fbt.enum(value, {{ {keys} }}), 'd');"),
+                FbteeOptions::default(),
+            )
+            .unwrap();
+            assert!(output.contains("hk: \"185gEa\""), "{output}");
+        }
     }
 
     #[test]

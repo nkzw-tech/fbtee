@@ -15,29 +15,29 @@
   },
   "dependencies": {
     "@nkzw/stack": "^2.3.2",
-    "@radix-ui/react-separator": "^1.2.0",
-    "@radix-ui/react-slot": "^1.5.0",
-    "@radix-ui/react-tabs": "^1.2.1",
+    "@radix-ui/react-separator": "^1.2.3",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "fbtee": "workspace:*",
-    "lucide-react": "^1.74.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "shiki": "^4.6.0",
-    "tailwind-merge": "^3.7.0"
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@nkzw/fbtee-compiler": "workspace:*",
     "@nkzw/vite-plugin-fbtee": "workspace:*",
-    "@rolldown/plugin-babel": "^0.3.1",
+    "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.3"
   },
   "browserslist": [
     ">0.2%",
