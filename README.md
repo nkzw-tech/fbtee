@@ -50,6 +50,8 @@ export default defineConfig({
 });
 ```
 
+Installed packages that depend on `fbtee` are compiled automatically, while the rest of `node_modules` is skipped.
+
 ### Next.js
 
 ```bash
