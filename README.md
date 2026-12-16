@@ -348,7 +348,7 @@ Load more translations with `germanRuntime.mergeTranslations(bundle)`, using com
 
 ### Server Rendering
 
-In Node.js, wrap the render in `runWithFbtee` to give each request its own locale. Imported `fbt`, `fbs`, and `list` calls use that scope, including across asynchronous work:
+In Node.js and Cloudflare Workers, wrap the render in `runWithFbtee` to give each request its own locale. Imported `fbt`, `fbs`, and `list` calls use that scope, including across asynchronous work:
 
 ```tsx
 import { runWithFbtee } from 'fbtee/server';

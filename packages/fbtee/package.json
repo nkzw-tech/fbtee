@@ -38,6 +38,7 @@
     "./server": {
       "types": "./lib/index-server.d.mts",
       "node": "./lib/index-server.mjs",
+      "workerd": "./lib/index-server.mjs",
       "import": "./lib/index-core.mjs",
       "default": "./lib/index-core.mjs"
     },
