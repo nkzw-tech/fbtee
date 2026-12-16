@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import type { FbtTableKey, PatternHash, PatternString } from './CompilerTypes.ts';
 import type { FbtTableArg } from './FbtTableAccessor.tsx';
+import getDefaultFbsResult from './getFbsResult.tsx';
+import getDefaultFbtResult from './getFbtResult.tsx';
 import getRuntimeState, { RuntimeState } from './RuntimeState.tsx';
 import type {
   FbtResult,
@@ -95,10 +97,7 @@ export default {
     errorListener: IFbtErrorListener | null,
     state = getRuntimeState(),
   ): string {
-    const { getFbsResult } = state.hooks;
-    if (!getFbsResult) {
-      throw new Error(`Hooks: 'getFbsResult' is not registered`);
-    }
+    const getFbsResult = state.hooks.getFbsResult ?? getDefaultFbsResult;
     return getFbsResult(contents, hashKey, errorListener);
   },
 
@@ -108,10 +107,7 @@ export default {
     errorListener: IFbtErrorListener | null,
     state = getRuntimeState(),
   ): FbtResult {
-    const { getFbtResult } = state.hooks;
-    if (!getFbtResult) {
-      throw new Error(`Hooks: 'getFbtResult' is not registered`);
-    }
+    const getFbtResult = state.hooks.getFbtResult ?? getDefaultFbtResult;
     return getFbtResult(contents, hashKey, errorListener);
   },
 
@@ -120,11 +116,7 @@ export default {
   },
 
   getViewerContext(state = getRuntimeState()): typeof IntlViewerContext {
-    const { getViewerContext } = state.hooks;
-    if (!getViewerContext) {
-      throw new Error(`Hooks: 'getViewerContext' is not registered`);
-    }
-    return getViewerContext();
+    return state.hooks.getViewerContext?.() ?? state.viewerContext;
   },
 
   register(registrations: Hooks, state: RuntimeState = getRuntimeState()) {

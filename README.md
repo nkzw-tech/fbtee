@@ -251,7 +251,7 @@ function LanguageButton() {
 }
 ```
 
-Outside React, use `setupLocaleContext` and await `preloadLocale()`, or configure the runtime directly with `setupFbtee`.
+Outside React, use `setupLocaleContext` and await `preloadLocale()`, or configure the runtime directly with `setupFbtee`. An app without translations can call `fbt` and `fbs` without calling `setupFbtee` first.
 
 ### Formatting Numbers and Dates
 
