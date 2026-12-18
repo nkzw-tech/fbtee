@@ -426,10 +426,8 @@ export default function App() {
               </div>
               <div className="squircle mb-4 bg-gradient-to-r from-blue-500 to-sky-500 p-6 text-white dark:from-blue-600 dark:to-sky-600">
                 <p className="mb-4 text-slate-200">
-                  {/* Keep explicit spaces between adjacent fbtee markup. */}
-                  {/* oxfmt-ignore */}
                   <fbt desc="Manual installation description">
-                    <strong>Requirements:</strong>{' '}<bdi dir="ltr">Node 22+</bdi>,{' '}
+                    <strong>Requirements:</strong> <bdi dir="ltr">Node 22+</bdi>,{' '}
                     <bdi dir="ltr">React 19+</bdi> (if using <bdi>React</bdi>)
                   </fbt>
                 </p>
@@ -469,8 +467,7 @@ export default function App() {
                   <p className="">
                     <fbt desc="Vite setup instructions">
                       Use the native <bdi>Vite</bdi> plugin for the simplest setup. Add it before
-                      the <bdi>React</bdi>
-                      plugin:
+                      the <bdi>React</bdi> plugin:
                     </fbt>
                   </p>
                   <Code code={`npm install -D @nkzw/vite-plugin-fbtee @nkzw/fbtee-compiler`} />
@@ -544,9 +541,8 @@ export default withFbtee({
               </div>
 
               <p className="mb-6">
-                {/* oxfmt-ignore */}
                 <fbt desc="App setup description">
-                  <bdi>React</bdi>{' '}<bdi>TypeScript</bdi> projects should include the <bdi>JSX</bdi>{' '}
+                  <bdi>React</bdi> <bdi>TypeScript</bdi> projects should include the <bdi>JSX</bdi>{' '}
                   declarations once in a global type file or app entry point:
                 </fbt>
               </p>
@@ -602,9 +598,8 @@ createRoot(document.getElementById('root')!).render(
               <p className="mb-4">
                 <fbt desc="Scoped runtime description">
                   Give part of a page its own language. Components use the nearest{' '}
-                  <code dir="ltr">LocaleProvider</code>
-                  through <code dir="ltr">useFbt()</code>, and async actions keep the locale they
-                  started with.
+                  <code dir="ltr">LocaleProvider</code> through <code dir="ltr">useFbt()</code>, and
+                  async actions keep the locale they started with.
                 </fbt>
               </p>
               <Code
@@ -716,8 +711,7 @@ export function renderPage() {
                 <p className="text-sm text-sky-800 dark:text-sky-50">
                   <fbt desc="Usage note">
                     <code dir="ltr">&lt;fbt&gt;</code> is auto-imported by the <bdi>fbtee</bdi>{' '}
-                    compiler integration. Use
-                    <code dir="ltr">fbt()</code> outside <bdi>JSX</bdi>.
+                    compiler integration. Use <code dir="ltr">fbt()</code> outside <bdi>JSX</bdi>.
                   </fbt>
                 </p>
               </div>
@@ -924,7 +918,7 @@ const userList = list(['Alice', 'Bob', 'Charlie'], 'or', 'comma');
 
               <Code
                 code={`<fbt desc="Photo sharing notification">
-  <fbt:param name="name">{user.name}</fbt:param>
+  <fbt:param name="name">{user.name}</fbt:param>{' '}
   shared{' '}
   <fbt:pronoun gender={user.gender} human type="possessive" /> photo.
 </fbt>
@@ -1288,9 +1282,8 @@ export default [
                     </fbt>
                   </h4>
                   <p className="text-sm">
-                    {/* oxfmt-ignore */}
                     <fbt desc="Statically typed description">
-                      Use <bdi>TypeScript</bdi>{' '}<bdi>JSX</bdi> declarations and modern{' '}
+                      Use <bdi>TypeScript</bdi> <bdi>JSX</bdi> declarations and modern{' '}
                       <bdi>ESM</bdi> modules for app code, common strings, and enums.
                     </fbt>
                   </p>

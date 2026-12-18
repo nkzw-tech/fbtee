@@ -505,7 +505,7 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "end": {
           "line": 172,
           "column": 20,
-          "index": 6618
+          "index": 6633
         }
       },
       "project": "",
@@ -559,12 +559,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 166,
           "column": 16,
-          "index": 6376
+          "index": 6386
         },
         "end": {
           "line": 170,
           "column": 20,
-          "index": 6572
+          "index": 6582
         }
       },
       "project": "",
@@ -608,12 +608,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 183,
           "column": 31,
-          "index": 7075
+          "index": 7090
         },
         "end": {
           "line": 183,
           "column": 56,
-          "index": 7100
+          "index": 7115
         }
       },
       "project": "",
@@ -639,12 +639,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 209,
           "column": 20,
-          "index": 8202
+          "index": 8217
         },
         "end": {
           "line": 209,
           "column": 65,
-          "index": 8247
+          "index": 8262
         }
       },
       "project": "",
@@ -670,12 +670,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 212,
           "column": 20,
-          "index": 8356
+          "index": 8371
         },
         "end": {
           "line": 212,
           "column": 70,
-          "index": 8406
+          "index": 8421
         }
       },
       "project": "",
@@ -701,12 +701,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 215,
           "column": 20,
-          "index": 8517
+          "index": 8532
         },
         "end": {
           "line": 215,
           "column": 74,
-          "index": 8571
+          "index": 8586
         }
       },
       "project": "",
@@ -732,12 +732,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 218,
           "column": 20,
-          "index": 8684
+          "index": 8699
         },
         "end": {
           "line": 218,
           "column": 76,
-          "index": 8740
+          "index": 8755
         }
       },
       "project": "",
@@ -763,12 +763,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 221,
           "column": 20,
-          "index": 8850
+          "index": 8865
         },
         "end": {
           "line": 221,
           "column": 73,
-          "index": 8903
+          "index": 8918
         }
       },
       "project": "",
@@ -794,12 +794,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 224,
           "column": 20,
-          "index": 9015
+          "index": 9030
         },
         "end": {
           "line": 224,
           "column": 75,
-          "index": 9070
+          "index": 9085
         }
       },
       "project": "",
@@ -812,8 +812,8 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       }
     },
     {
-      "hash_code": 387253432,
-      "hash_key": "qcSj6",
+      "hash_code": 3625527437,
+      "hash_key": "3XmliZ",
       "hashToLeaf": {
         "Yjqpv79V3JSE255LFP0AAA==": {
           "desc": "Example enum & pronoun",
@@ -881,12 +881,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 232,
           "column": 14,
-          "index": 9276
+          "index": 9291
         },
         "end": {
-          "line": 246,
+          "line": 244,
           "column": 20,
-          "index": 9901
+          "index": 9889
         }
       },
       "project": "",
@@ -901,21 +901,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} her link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} his link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} their link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -924,21 +924,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} her page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} his page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} their page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -947,21 +947,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} her photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} his photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} their photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -970,21 +970,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} her post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} his post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} their post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -993,21 +993,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} her video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} his video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} their video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           }
@@ -1015,8 +1015,8 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       }
     },
     {
-      "hash_code": 1927940142,
-      "hash_key": "26triK",
+      "hash_code": 1078126566,
+      "hash_key": "1aXHYa",
       "hashToLeaf": {
         "+Owe0R1Wgj++SFlrgb3vIg==": {
           "desc": "In the phrase: \\"{name} has a link to share! {=View} her link.\\"",
@@ -1082,14 +1082,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 241,
+          "line": 239,
           "column": 16,
-          "index": 9634
+          "index": 9622
         },
         "end": {
-          "line": 243,
+          "line": 241,
           "column": 20,
-          "index": 9713
+          "index": 9701
         }
       },
       "project": "",
@@ -1104,21 +1104,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a link to share! {=View} her link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a link to share! {=View} his link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a link to share! {=View} their link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -1127,21 +1127,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a page to share! {=View} her page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a page to share! {=View} his page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a page to share! {=View} their page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -1150,21 +1150,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} her photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} his photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} their photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -1173,21 +1173,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a post to share! {=View} her post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a post to share! {=View} his post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a post to share! {=View} their post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -1196,21 +1196,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a video to share! {=View} her video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a video to share! {=View} his video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a video to share! {=View} their video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           }
@@ -1285,14 +1285,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 242,
+          "line": 240,
           "column": 18,
-          "index": 9672
+          "index": 9660
         },
         "end": {
-          "line": 242,
+          "line": 240,
           "column": 38,
-          "index": 9692
+          "index": 9680
         }
       },
       "project": "",
@@ -1387,14 +1387,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 251,
+          "line": 249,
           "column": 14,
-          "index": 9999
+          "index": 9987
         },
         "end": {
-          "line": 269,
+          "line": 267,
           "column": 20,
-          "index": 10624
+          "index": 10608
         }
       },
       "project": "",
@@ -1418,14 +1418,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 256,
+          "line": 254,
           "column": 20,
-          "index": 10176
+          "index": 10164
         },
         "end": {
-          "line": 258,
+          "line": 256,
           "column": 26,
-          "index": 10273
+          "index": 10261
         }
       },
       "project": "",
@@ -1449,14 +1449,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 259,
+          "line": 257,
           "column": 20,
-          "index": 10295
+          "index": 10283
         },
         "end": {
-          "line": 261,
+          "line": 259,
           "column": 26,
-          "index": 10391
+          "index": 10379
         }
       },
       "project": "",
@@ -1480,14 +1480,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 262,
+          "line": 260,
           "column": 20,
-          "index": 10413
+          "index": 10401
         },
         "end": {
-          "line": 264,
+          "line": 262,
           "column": 26,
-          "index": 10510
+          "index": 10498
         }
       },
       "project": "",
@@ -1511,14 +1511,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/Example.tsx",
       "loc": {
         "start": {
-          "line": 279,
+          "line": 277,
           "column": 17,
-          "index": 10927
+          "index": 10911
         },
         "end": {
-          "line": 279,
+          "line": 277,
           "column": 53,
-          "index": 10963
+          "index": 10947
         }
       },
       "project": "",
@@ -1867,7 +1867,7 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "end": {
           "line": 150,
           "column": 20,
-          "index": 5740
+          "index": 5755
         }
       },
       "project": "",
@@ -1921,12 +1921,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 144,
           "column": 16,
-          "index": 5498
+          "index": 5508
         },
         "end": {
           "line": 148,
           "column": 20,
-          "index": 5694
+          "index": 5704
         }
       },
       "project": "",
@@ -1970,12 +1970,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 161,
           "column": 31,
-          "index": 6197
+          "index": 6212
         },
         "end": {
           "line": 161,
           "column": 56,
-          "index": 6222
+          "index": 6237
         }
       },
       "project": "",
@@ -2001,12 +2001,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 187,
           "column": 20,
-          "index": 7324
+          "index": 7339
         },
         "end": {
           "line": 187,
           "column": 65,
-          "index": 7369
+          "index": 7384
         }
       },
       "project": "",
@@ -2032,12 +2032,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 190,
           "column": 20,
-          "index": 7478
+          "index": 7493
         },
         "end": {
           "line": 190,
           "column": 70,
-          "index": 7528
+          "index": 7543
         }
       },
       "project": "",
@@ -2063,12 +2063,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 193,
           "column": 20,
-          "index": 7639
+          "index": 7654
         },
         "end": {
           "line": 193,
           "column": 74,
-          "index": 7693
+          "index": 7708
         }
       },
       "project": "",
@@ -2094,12 +2094,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 196,
           "column": 20,
-          "index": 7806
+          "index": 7821
         },
         "end": {
           "line": 196,
           "column": 76,
-          "index": 7862
+          "index": 7877
         }
       },
       "project": "",
@@ -2125,12 +2125,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 199,
           "column": 20,
-          "index": 7972
+          "index": 7987
         },
         "end": {
           "line": 199,
           "column": 73,
-          "index": 8025
+          "index": 8040
         }
       },
       "project": "",
@@ -2156,12 +2156,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 202,
           "column": 20,
-          "index": 8137
+          "index": 8152
         },
         "end": {
           "line": 202,
           "column": 75,
-          "index": 8192
+          "index": 8207
         }
       },
       "project": "",
@@ -2174,8 +2174,8 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       }
     },
     {
-      "hash_code": 387253432,
-      "hash_key": "qcSj6",
+      "hash_code": 3625527437,
+      "hash_key": "3XmliZ",
       "hashToLeaf": {
         "Yjqpv79V3JSE255LFP0AAA==": {
           "desc": "Example enum & pronoun",
@@ -2243,12 +2243,12 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "start": {
           "line": 210,
           "column": 14,
-          "index": 8398
+          "index": 8413
         },
         "end": {
-          "line": 224,
+          "line": 222,
           "column": 20,
-          "index": 9023
+          "index": 9011
         }
       },
       "project": "",
@@ -2263,21 +2263,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} her link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} his link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} their link.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -2286,21 +2286,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} her page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} his page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} their page.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -2309,21 +2309,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} her photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} his photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} their photo.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -2332,21 +2332,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} her post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} his post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} their post.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           },
@@ -2355,21 +2355,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} her video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} his video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             },
             "*": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} their video.",
               "tokenAliases": {
-                "=View": "=m5"
+                "=View": "=m4"
               }
             }
           }
@@ -2377,8 +2377,8 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       }
     },
     {
-      "hash_code": 1927940142,
-      "hash_key": "26triK",
+      "hash_code": 1078126566,
+      "hash_key": "1aXHYa",
       "hashToLeaf": {
         "+Owe0R1Wgj++SFlrgb3vIg==": {
           "desc": "In the phrase: \\"{name} has a link to share! {=View} her link.\\"",
@@ -2444,14 +2444,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 219,
+          "line": 217,
           "column": 16,
-          "index": 8756
+          "index": 8744
         },
         "end": {
-          "line": 221,
+          "line": 219,
           "column": 20,
-          "index": 8835
+          "index": 8823
         }
       },
       "project": "",
@@ -2466,21 +2466,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a link to share! {=View} her link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a link to share! {=View} his link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a link to share! {=View} their link.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -2489,21 +2489,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a page to share! {=View} her page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a page to share! {=View} his page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a page to share! {=View} their page.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -2512,21 +2512,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} her photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} his photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a photo to share! {=View} their photo.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -2535,21 +2535,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a post to share! {=View} her post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a post to share! {=View} his post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a post to share! {=View} their post.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           },
@@ -2558,21 +2558,21 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
               "desc": "In the phrase: \\"{name} has a video to share! {=View} her video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "2": {
               "desc": "In the phrase: \\"{name} has a video to share! {=View} his video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             },
             "*": {
               "desc": "In the phrase: \\"{name} has a video to share! {=View} their video.\\"",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1"
+                "=View": "=m0"
               }
             }
           }
@@ -2647,14 +2647,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 220,
+          "line": 218,
           "column": 18,
-          "index": 8794
+          "index": 8782
         },
         "end": {
-          "line": 220,
+          "line": 218,
           "column": 38,
-          "index": 8814
+          "index": 8802
         }
       },
       "project": "",
@@ -2738,25 +2738,25 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       }
     },
     {
-      "hash_code": 2942019422,
-      "hash_key": "3d6pEa",
+      "hash_code": 3017517150,
+      "hash_key": "3idc3s",
       "hashToLeaf": {
-        "eIE4MUAE6XUUBVUb/wzllg==": {
+        "nBLatHASTDsvQusbc7E2gg==": {
           "desc": "List example.",
-          "text": "Do you want to share {list} ?"
+          "text": "Do you want to share {list}?"
         }
       },
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 229,
+          "line": 227,
           "column": 14,
-          "index": 9121
+          "index": 9109
         },
         "end": {
-          "line": 247,
+          "line": 245,
           "column": 20,
-          "index": 9742
+          "index": 9730
         }
       },
       "project": "",
@@ -2764,7 +2764,7 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
         "m": [],
         "t": {
           "desc": "List example.",
-          "text": "Do you want to share {list} ?"
+          "text": "Do you want to share {list}?"
         }
       }
     },
@@ -2780,14 +2780,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 234,
+          "line": 232,
           "column": 20,
-          "index": 9298
+          "index": 9286
         },
         "end": {
-          "line": 236,
+          "line": 234,
           "column": 26,
-          "index": 9395
+          "index": 9383
         }
       },
       "project": "",
@@ -2811,14 +2811,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 237,
+          "line": 235,
           "column": 20,
-          "index": 9417
+          "index": 9405
         },
         "end": {
-          "line": 239,
+          "line": 237,
           "column": 26,
-          "index": 9513
+          "index": 9501
         }
       },
       "project": "",
@@ -2842,14 +2842,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 240,
+          "line": 238,
           "column": 20,
-          "index": 9535
+          "index": 9523
         },
         "end": {
-          "line": 242,
+          "line": 240,
           "column": 26,
-          "index": 9632
+          "index": 9620
         }
       },
       "project": "",
@@ -2873,14 +2873,14 @@ exports[`compiler collection collect CLI handles a multi-file application 1`] = 
       "filename": "src/example/LocaleContextExample.tsx",
       "loc": {
         "start": {
-          "line": 257,
+          "line": 255,
           "column": 17,
-          "index": 10045
+          "index": 10033
         },
         "end": {
-          "line": 257,
+          "line": 255,
           "column": 53,
-          "index": 10081
+          "index": 10069
         }
       },
       "project": "",
@@ -4983,7 +4983,7 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 20,
-          "index": 6618,
+          "index": 6633,
           "line": 172,
         },
         "start": {
@@ -5024,12 +5024,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 20,
-          "index": 6572,
+          "index": 6582,
           "line": 170,
         },
         "start": {
           "column": 16,
-          "index": 6376,
+          "index": 6386,
           "line": 166,
         },
       },
@@ -5047,12 +5047,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 56,
-          "index": 7100,
+          "index": 7115,
           "line": 183,
         },
         "start": {
           "column": 31,
-          "index": 7075,
+          "index": 7090,
           "line": 183,
         },
       },
@@ -5070,12 +5070,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 65,
-          "index": 8247,
+          "index": 8262,
           "line": 209,
         },
         "start": {
           "column": 20,
-          "index": 8202,
+          "index": 8217,
           "line": 209,
         },
       },
@@ -5093,12 +5093,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 70,
-          "index": 8406,
+          "index": 8421,
           "line": 212,
         },
         "start": {
           "column": 20,
-          "index": 8356,
+          "index": 8371,
           "line": 212,
         },
       },
@@ -5116,12 +5116,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 74,
-          "index": 8571,
+          "index": 8586,
           "line": 215,
         },
         "start": {
           "column": 20,
-          "index": 8517,
+          "index": 8532,
           "line": 215,
         },
       },
@@ -5139,12 +5139,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 76,
-          "index": 8740,
+          "index": 8755,
           "line": 218,
         },
         "start": {
           "column": 20,
-          "index": 8684,
+          "index": 8699,
           "line": 218,
         },
       },
@@ -5162,12 +5162,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 73,
-          "index": 8903,
+          "index": 8918,
           "line": 221,
         },
         "start": {
           "column": 20,
-          "index": 8850,
+          "index": 8865,
           "line": 221,
         },
       },
@@ -5185,12 +5185,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 75,
-          "index": 9070,
+          "index": 9085,
           "line": 224,
         },
         "start": {
           "column": 20,
-          "index": 9015,
+          "index": 9030,
           "line": 224,
         },
       },
@@ -5209,21 +5209,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} their link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} her link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} his link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -5232,21 +5232,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} their page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} her page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} his page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -5255,21 +5255,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} their photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} her photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} his photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -5278,21 +5278,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} their post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} her post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} his post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -5301,21 +5301,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} their video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} her video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} his video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -5324,12 +5324,12 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 20,
-          "index": 9901,
-          "line": 246,
+          "index": 9889,
+          "line": 244,
         },
         "start": {
           "column": 14,
-          "index": 9276,
+          "index": 9291,
           "line": 232,
         },
       },
@@ -5348,21 +5348,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "In the phrase: "{name} has a link to share! {=View} their link."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "1": {
               "desc": "In the phrase: "{name} has a link to share! {=View} her link."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "2": {
               "desc": "In the phrase: "{name} has a link to share! {=View} his link."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
           },
@@ -5371,21 +5371,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "In the phrase: "{name} has a page to share! {=View} their page."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "1": {
               "desc": "In the phrase: "{name} has a page to share! {=View} her page."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "2": {
               "desc": "In the phrase: "{name} has a page to share! {=View} his page."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
           },
@@ -5394,21 +5394,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "In the phrase: "{name} has a photo to share! {=View} their photo."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "1": {
               "desc": "In the phrase: "{name} has a photo to share! {=View} her photo."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "2": {
               "desc": "In the phrase: "{name} has a photo to share! {=View} his photo."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
           },
@@ -5417,21 +5417,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "In the phrase: "{name} has a post to share! {=View} their post."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "1": {
               "desc": "In the phrase: "{name} has a post to share! {=View} her post."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "2": {
               "desc": "In the phrase: "{name} has a post to share! {=View} his post."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
           },
@@ -5440,21 +5440,21 @@ exports[`compiler collection collects complete example application 1`] = `
               "desc": "In the phrase: "{name} has a video to share! {=View} their video."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "1": {
               "desc": "In the phrase: "{name} has a video to share! {=View} her video."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
             "2": {
               "desc": "In the phrase: "{name} has a video to share! {=View} his video."",
               "text": "{=View}",
               "tokenAliases": {
-                "=View": "=m1",
+                "=View": "=m0",
               },
             },
           },
@@ -5463,13 +5463,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 20,
-          "index": 9713,
-          "line": 243,
+          "index": 9701,
+          "line": 241,
         },
         "start": {
           "column": 16,
-          "index": 9634,
-          "line": 241,
+          "index": 9622,
+          "line": 239,
         },
       },
       "project": "",
@@ -5557,13 +5557,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 38,
-          "index": 9692,
-          "line": 242,
+          "index": 9680,
+          "line": 240,
         },
         "start": {
           "column": 18,
-          "index": 9672,
-          "line": 242,
+          "index": 9660,
+          "line": 240,
         },
       },
       "project": "",
@@ -5580,13 +5580,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 20,
-          "index": 10624,
-          "line": 269,
+          "index": 10608,
+          "line": 267,
         },
         "start": {
           "column": 14,
-          "index": 9999,
-          "line": 251,
+          "index": 9987,
+          "line": 249,
         },
       },
       "project": "",
@@ -5603,13 +5603,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 26,
-          "index": 10273,
-          "line": 258,
+          "index": 10261,
+          "line": 256,
         },
         "start": {
           "column": 20,
-          "index": 10176,
-          "line": 256,
+          "index": 10164,
+          "line": 254,
         },
       },
       "project": "",
@@ -5626,13 +5626,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 26,
-          "index": 10391,
-          "line": 261,
+          "index": 10379,
+          "line": 259,
         },
         "start": {
           "column": 20,
-          "index": 10295,
-          "line": 259,
+          "index": 10283,
+          "line": 257,
         },
       },
       "project": "",
@@ -5649,13 +5649,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 26,
-          "index": 10510,
-          "line": 264,
+          "index": 10498,
+          "line": 262,
         },
         "start": {
           "column": 20,
-          "index": 10413,
-          "line": 262,
+          "index": 10401,
+          "line": 260,
         },
       },
       "project": "",
@@ -5672,13 +5672,13 @@ exports[`compiler collection collects complete example application 1`] = `
       "loc": {
         "end": {
           "column": 53,
-          "index": 10963,
-          "line": 279,
+          "index": 10947,
+          "line": 277,
         },
         "start": {
           "column": 17,
-          "index": 10927,
-          "line": 279,
+          "index": 10911,
+          "line": 277,
         },
       },
       "project": "",
@@ -6233,6 +6233,58 @@ exports[`compiler collection collects explicit parameter evaluation before impli
 }
 `;
 
+exports[`compiler collection collects explicit spaces between multiline JSX constructs 1`] = `
+{
+  "childParentMappings": {},
+  "phrases": [
+    {
+      "filename": "fixture.tsx",
+      "jsfbt": {
+        "m": [
+          {
+            "singular": true,
+            "token": "__plural_0",
+            "type": 2,
+          },
+          {
+            "singular": true,
+            "token": "__plural_1",
+            "type": 2,
+          },
+        ],
+        "t": {
+          "*": {
+            "*": {
+              "desc": "",
+              "text": "You can add these tags to anything.",
+            },
+          },
+          "_1": {
+            "_1": {
+              "desc": "",
+              "text": "You can add this tag to anything.",
+            },
+          },
+        },
+      },
+      "loc": {
+        "end": {
+          "column": 10,
+          "index": 271,
+          "line": 10,
+        },
+        "start": {
+          "column": 39,
+          "index": 39,
+          "line": 1,
+        },
+      },
+      "project": "",
+    },
+  ],
+}
+`;
+
 exports[`compiler collection collects extended JSX entity set 1`] = `
 {
   "childParentMappings": {},
@@ -6772,7 +6824,7 @@ exports[`compiler collection collects multiline nested implicit aliases 1`] = `
       "loc": {
         "end": {
           "column": 10,
-          "index": 169,
+          "index": 179,
           "line": 7,
         },
         "start": {
@@ -6791,14 +6843,14 @@ exports[`compiler collection collects multiline nested implicit aliases 1`] = `
           "desc": "In the phrase: "{=this is a doubly} nested test"",
           "text": "{=this is} a doubly",
           "tokenAliases": {
-            "=this is": "=m1",
+            "=this is": "=m0",
           },
         },
       },
       "loc": {
         "end": {
           "column": 12,
-          "index": 140,
+          "index": 145,
           "line": 5,
         },
         "start": {
@@ -6975,7 +7027,7 @@ exports[`compiler collection collects nested fbt inside an explicit JSX param 1`
       "loc": {
         "end": {
           "column": 10,
-          "index": 282,
+          "index": 287,
           "line": 10,
         },
         "start": {
@@ -7001,7 +7053,7 @@ exports[`compiler collection collects nested fbt inside an explicit JSX param 1`
       "loc": {
         "end": {
           "column": 16,
-          "index": 237,
+          "index": 242,
           "line": 7,
         },
         "start": {
@@ -7024,12 +7076,12 @@ exports[`compiler collection collects nested fbt inside an explicit JSX param 1`
       "loc": {
         "end": {
           "column": 51,
-          "index": 220,
+          "index": 225,
           "line": 6,
         },
         "start": {
           "column": 12,
-          "index": 181,
+          "index": 186,
           "line": 6,
         },
       },
@@ -7157,21 +7209,21 @@ exports[`compiler collection collects nested implicit phrases with enum and pron
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} their link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} her link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a link to share! {=View} his link.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -7180,21 +7232,21 @@ exports[`compiler collection collects nested implicit phrases with enum and pron
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} their page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} her page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a page to share! {=View} his page.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -7203,21 +7255,21 @@ exports[`compiler collection collects nested implicit phrases with enum and pron
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} their photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} her photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a photo to share! {=View} his photo.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -7226,21 +7278,21 @@ exports[`compiler collection collects nested implicit phrases with enum and pron
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} their post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} her post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a post to share! {=View} his post.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -7249,21 +7301,21 @@ exports[`compiler collection collects nested implicit phrases with enum and pron
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} their video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "1": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} her video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
             "2": {
               "desc": "Example enum & pronoun",
               "text": "{name} has a video to share! {=View} his video.",
               "tokenAliases": {
-                "=View": "=m5",
+                "=View": "=m4",
               },
             },
           },
@@ -7771,11 +7823,9 @@ exports[`compiler collection collects preserveWhitespace inside an implicit phra
         "m": [],
         "t": {
           "desc": "d",
-          "text": "A {=C
- D} B",
+          "text": "A {=C D} B",
           "tokenAliases": {
-            "=C
- D": "=m1",
+            "=C D": "=m1",
           },
         },
       },
@@ -7799,10 +7849,8 @@ exports[`compiler collection collects preserveWhitespace inside an implicit phra
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "In the phrase: "A {=C
- D} B"",
-          "text": "C
- D",
+          "desc": "In the phrase: "A {=C D} B"",
+          "text": "C D",
         },
       },
       "loc": {
@@ -8047,9 +8095,9 @@ exports[`compiler collection collects sameParam across an implicit phrase bounda
         "m": [],
         "t": {
           "desc": "d",
-          "text": "{foo}{=[foo]}",
+          "text": "{foo} {=[foo]}",
           "tokenAliases": {
-            "=[foo]": "=m1",
+            "=[foo]": "=m2",
           },
         },
       },
@@ -8072,7 +8120,7 @@ exports[`compiler collection collects sameParam across an implicit phrase bounda
       "jsfbt": {
         "m": [],
         "t": {
-          "desc": "In the phrase: "{foo}{=[foo]}"",
+          "desc": "In the phrase: "{foo} {=[foo]}"",
           "text": "{foo}",
         },
       },
@@ -8279,58 +8327,6 @@ exports[`compiler collection collects simple call 1`] = `
 }
 `;
 
-exports[`compiler collection collects singular whitespace between consecutive JSX constructs 1`] = `
-{
-  "childParentMappings": {},
-  "phrases": [
-    {
-      "filename": "fixture.tsx",
-      "jsfbt": {
-        "m": [
-          {
-            "singular": true,
-            "token": "__plural_0",
-            "type": 2,
-          },
-          {
-            "singular": true,
-            "token": "__plural_1",
-            "type": 2,
-          },
-        ],
-        "t": {
-          "*": {
-            "*": {
-              "desc": "",
-              "text": "You can add thesetags to anything.",
-            },
-          },
-          "_1": {
-            "_1": {
-              "desc": "",
-              "text": "You can add this tag to anything.",
-            },
-          },
-        },
-      },
-      "loc": {
-        "end": {
-          "column": 10,
-          "index": 256,
-          "line": 10,
-        },
-        "start": {
-          "column": 39,
-          "index": 39,
-          "line": 1,
-        },
-      },
-      "project": "",
-    },
-  ],
-}
-`;
-
 exports[`compiler collection collects small numeric enum key 1`] = `
 {
   "childParentMappings": {},
@@ -8498,7 +8494,7 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 10,
-          "index": 278,
+          "index": 293,
           "line": 13,
         },
         "start": {
@@ -8524,7 +8520,7 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 12,
-          "index": 186,
+          "index": 196,
           "line": 8,
         },
         "start": {
@@ -8550,12 +8546,12 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 14,
-          "index": 173,
+          "index": 183,
           "line": 7,
         },
         "start": {
           "column": 8,
-          "index": 95,
+          "index": 100,
           "line": 4,
         },
       },
@@ -8573,12 +8569,12 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 34,
-          "index": 158,
+          "index": 168,
           "line": 6,
         },
         "start": {
           "column": 10,
-          "index": 134,
+          "index": 144,
           "line": 6,
         },
       },
@@ -8599,12 +8595,12 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 12,
-          "index": 267,
+          "index": 282,
           "line": 12,
         },
         "start": {
           "column": 6,
-          "index": 193,
+          "index": 203,
           "line": 9,
         },
       },
@@ -8622,12 +8618,12 @@ exports[`compiler collection collects three levels of implicit JSX 1`] = `
       "loc": {
         "end": {
           "column": 32,
-          "index": 254,
+          "index": 269,
           "line": 11,
         },
         "start": {
           "column": 8,
-          "index": 230,
+          "index": 245,
           "line": 11,
         },
       },
@@ -8815,7 +8811,7 @@ exports[`compiler collection collects two adjacent nested implicit phrases 1`] =
       "loc": {
         "end": {
           "column": 10,
-          "index": 223,
+          "index": 233,
           "line": 10,
         },
         "start": {
@@ -8841,7 +8837,7 @@ exports[`compiler collection collects two adjacent nested implicit phrases 1`] =
       "loc": {
         "end": {
           "column": 12,
-          "index": 131,
+          "index": 136,
           "line": 5,
         },
         "start": {
@@ -8864,12 +8860,12 @@ exports[`compiler collection collects two adjacent nested implicit phrases 1`] =
       "loc": {
         "end": {
           "column": 31,
-          "index": 118,
+          "index": 123,
           "line": 4,
         },
         "start": {
           "column": 8,
-          "index": 95,
+          "index": 100,
           "line": 4,
         },
       },
@@ -8890,12 +8886,12 @@ exports[`compiler collection collects two adjacent nested implicit phrases 1`] =
       "loc": {
         "end": {
           "column": 12,
-          "index": 212,
+          "index": 222,
           "line": 9,
         },
         "start": {
           "column": 6,
-          "index": 138,
+          "index": 143,
           "line": 6,
         },
       },
@@ -8913,12 +8909,12 @@ exports[`compiler collection collects two adjacent nested implicit phrases 1`] =
       "loc": {
         "end": {
           "column": 32,
-          "index": 199,
+          "index": 209,
           "line": 8,
         },
         "start": {
           "column": 8,
-          "index": 175,
+          "index": 185,
           "line": 8,
         },
       },
@@ -9546,29 +9542,29 @@ export default function Example() {
             <span className="sentence example_row">
               {((__fbtee_sv_arg_0, __fbtee_sv_arg_1) => fbt._({
 		LINK: {
-			"1": "{name} has a link to share! {=m5} her link.",
-			"2": "{name} has a link to share! {=m5} his link.",
-			"*": "{name} has a link to share! {=m5} their link."
+			"1": "{name} has a link to share! {=m4} her link.",
+			"2": "{name} has a link to share! {=m4} his link.",
+			"*": "{name} has a link to share! {=m4} their link."
 		},
 		PAGE: {
-			"1": "{name} has a page to share! {=m5} her page.",
-			"2": "{name} has a page to share! {=m5} his page.",
-			"*": "{name} has a page to share! {=m5} their page."
+			"1": "{name} has a page to share! {=m4} her page.",
+			"2": "{name} has a page to share! {=m4} his page.",
+			"*": "{name} has a page to share! {=m4} their page."
 		},
 		PHOTO: {
-			"1": "{name} has a photo to share! {=m5} her photo.",
-			"2": "{name} has a photo to share! {=m5} his photo.",
-			"*": "{name} has a photo to share! {=m5} their photo."
+			"1": "{name} has a photo to share! {=m4} her photo.",
+			"2": "{name} has a photo to share! {=m4} his photo.",
+			"*": "{name} has a photo to share! {=m4} their photo."
 		},
 		POST: {
-			"1": "{name} has a post to share! {=m5} her post.",
-			"2": "{name} has a post to share! {=m5} his post.",
-			"*": "{name} has a post to share! {=m5} their post."
+			"1": "{name} has a post to share! {=m4} her post.",
+			"2": "{name} has a post to share! {=m4} his post.",
+			"*": "{name} has a post to share! {=m4} their post."
 		},
 		VIDEO: {
-			"1": "{name} has a video to share! {=m5} her video.",
-			"2": "{name} has a video to share! {=m5} his video.",
-			"*": "{name} has a video to share! {=m5} their video."
+			"1": "{name} has a video to share! {=m4} her video.",
+			"2": "{name} has a video to share! {=m4} his video.",
+			"*": "{name} has a video to share! {=m4} their video."
 		}
 	}, [
 		__fbtee_sv_arg_0,
@@ -9576,36 +9572,36 @@ export default function Example() {
 		fbt._param("name", <b className="padRight">
                     <a href="#">{ex2Name}</a>
                   </b>),
-		fbt._implicitParam("=m5", <b className="pad">{fbt._({
+		fbt._implicitParam("=m4", <b className="pad">{fbt._({
 			LINK: {
-				"1": "{=m1}",
-				"2": "{=m1}",
-				"*": "{=m1}"
+				"1": "{=m0}",
+				"2": "{=m0}",
+				"*": "{=m0}"
 			},
 			PAGE: {
-				"1": "{=m1}",
-				"2": "{=m1}",
-				"*": "{=m1}"
+				"1": "{=m0}",
+				"2": "{=m0}",
+				"*": "{=m0}"
 			},
 			PHOTO: {
-				"1": "{=m1}",
-				"2": "{=m1}",
-				"*": "{=m1}"
+				"1": "{=m0}",
+				"2": "{=m0}",
+				"*": "{=m0}"
 			},
 			POST: {
-				"1": "{=m1}",
-				"2": "{=m1}",
-				"*": "{=m1}"
+				"1": "{=m0}",
+				"2": "{=m0}",
+				"*": "{=m0}"
 			},
 			VIDEO: {
-				"1": "{=m1}",
-				"2": "{=m1}",
-				"*": "{=m1}"
+				"1": "{=m0}",
+				"2": "{=m0}",
+				"*": "{=m0}"
 			}
 		}, [
 			__fbtee_sv_arg_0,
 			__fbtee_sv_arg_1,
-			fbt._implicitParam("=m1", <a href="#">{fbt._({
+			fbt._implicitParam("=m0", <a href="#">{fbt._({
 				LINK: {
 					"1": "View",
 					"2": "View",
@@ -9632,8 +9628,8 @@ export default function Example() {
 					"*": "View"
 				}
 			}, [__fbtee_sv_arg_0, __fbtee_sv_arg_1], { hk: "283TK8" })}</a>)
-		], { hk: "26triK" })}</b>)
-	], { hk: "qcSj6" }))(fbt._enum(ex2Object, ExampleEnum), fbt._pronoun(1, ex2Pronoun))}
+		], { hk: "1aXHYa" })}</b>)
+	], { hk: "3XmliZ" }))(fbt._enum(ex2Object, ExampleEnum), fbt._pronoun(1, ex2Pronoun))}
             </span>
           </fieldset>
           <fieldset>
@@ -9789,6 +9785,15 @@ const x = fbt._("{=m0}{explicit}", [fbt._param("explicit", c()), fbt._implicitPa
 "
 `;
 
+exports[`compiler transforms valid inputs explicit spaces between multiline JSX constructs 1`] = `
+"import { fbt } from "fbtee";
+const x = fbt._({
+	"*": { "*": "You can add these tags to anything." },
+	_1: { _1: "You can add this tag to anything." }
+}, [fbt._plural(count), fbt._plural(count)], { hk: "1KD07i" });
+"
+`;
+
 exports[`compiler transforms valid inputs extended JSX entity set 1`] = `
 "import { fbt } from "fbtee";
 const x = fbt._("&NotEqualTilde;", null, { hk: "3Q7jiK" });
@@ -9854,7 +9859,7 @@ const x = fbt._({ "1e+21": "value" }, [fbt._enum(value, { 1e21: "value" })], { h
 
 exports[`compiler transforms valid inputs multiline nested implicit aliases 1`] = `
 "import { fbt } from "fbtee";
-const x = fbt._("{=m0} nested test", [fbt._implicitParam("=m0", <div href="#">{fbt._("{=m1} a doubly", [fbt._implicitParam("=m1", <div href="#">{fbt._("this is", null, { hk: "24utmg" })}</div>)], { hk: "1OBj79" })}</div>)], { hk: "8VKqN" });
+const x = fbt._("{=m0} nested test", [fbt._implicitParam("=m0", <div href="#">{fbt._("{=m0} a doubly", [fbt._implicitParam("=m0", <div href="#">{fbt._("this is", null, { hk: "24utmg" })}</div>)], { hk: "3Hxbzm" })}</div>)], { hk: "8VKqN" });
 "
 `;
 
@@ -9905,35 +9910,35 @@ exports[`compiler transforms valid inputs nested implicit phrases with enum and 
 import ExampleEnum from "./Example$FbtEnum.ts";
 const x = ((__fbtee_sv_arg_0, __fbtee_sv_arg_1) => fbt._({
 	LINK: {
-		"1": "{name} has a link to share! {=m5} her link.",
-		"2": "{name} has a link to share! {=m5} his link.",
-		"*": "{name} has a link to share! {=m5} their link."
+		"1": "{name} has a link to share! {=m4} her link.",
+		"2": "{name} has a link to share! {=m4} his link.",
+		"*": "{name} has a link to share! {=m4} their link."
 	},
 	PAGE: {
-		"1": "{name} has a page to share! {=m5} her page.",
-		"2": "{name} has a page to share! {=m5} his page.",
-		"*": "{name} has a page to share! {=m5} their page."
+		"1": "{name} has a page to share! {=m4} her page.",
+		"2": "{name} has a page to share! {=m4} his page.",
+		"*": "{name} has a page to share! {=m4} their page."
 	},
 	PHOTO: {
-		"1": "{name} has a photo to share! {=m5} her photo.",
-		"2": "{name} has a photo to share! {=m5} his photo.",
-		"*": "{name} has a photo to share! {=m5} their photo."
+		"1": "{name} has a photo to share! {=m4} her photo.",
+		"2": "{name} has a photo to share! {=m4} his photo.",
+		"*": "{name} has a photo to share! {=m4} their photo."
 	},
 	POST: {
-		"1": "{name} has a post to share! {=m5} her post.",
-		"2": "{name} has a post to share! {=m5} his post.",
-		"*": "{name} has a post to share! {=m5} their post."
+		"1": "{name} has a post to share! {=m4} her post.",
+		"2": "{name} has a post to share! {=m4} his post.",
+		"*": "{name} has a post to share! {=m4} their post."
 	},
 	VIDEO: {
-		"1": "{name} has a video to share! {=m5} her video.",
-		"2": "{name} has a video to share! {=m5} his video.",
-		"*": "{name} has a video to share! {=m5} their video."
+		"1": "{name} has a video to share! {=m4} her video.",
+		"2": "{name} has a video to share! {=m4} his video.",
+		"*": "{name} has a video to share! {=m4} their video."
 	}
 }, [
 	__fbtee_sv_arg_0,
 	__fbtee_sv_arg_1,
 	fbt._param("name", <b><a href="#">{person}</a></b>),
-	fbt._implicitParam("=m5", <b>{fbt._({
+	fbt._implicitParam("=m4", <b>{fbt._({
 		LINK: {
 			"1": "{=m0}",
 			"2": "{=m0}",
@@ -9990,7 +9995,7 @@ const x = ((__fbtee_sv_arg_0, __fbtee_sv_arg_1) => fbt._({
 			}
 		}, [__fbtee_sv_arg_0, __fbtee_sv_arg_1], { hk: "283TK8" })}</a>)
 	], { hk: "1aXHYa" })}</b>)
-], { hk: "qcSj6" }))(fbt._enum(object, ExampleEnum), fbt._pronoun(1, gender));
+], { hk: "3XmliZ" }))(fbt._enum(object, ExampleEnum), fbt._pronoun(1, gender));
 "
 `;
 
@@ -10051,7 +10056,7 @@ const x = fbt._({
 
 exports[`compiler transforms valid inputs preserveWhitespace inside an implicit phrase 1`] = `
 "import { fbt } from "fbtee";
-const x = fbt._("A {=m1} B", [fbt._implicitParam("=m1", <b>{fbt._("C\\n D", null, { hk: "l4sBK" })}</b>)], { hk: "1EyZ1Y" });
+const x = fbt._("A {=m1} B", [fbt._implicitParam("=m1", <b>{fbt._("C D", null, { hk: "143Kgf" })}</b>)], { hk: "2N8eEf" });
 "
 `;
 
@@ -10103,7 +10108,7 @@ const x = fbt._("{ x }", [fbt._param(" x ", value)], { hk: "2TJ7OH" });
 
 exports[`compiler transforms valid inputs sameParam across an implicit phrase boundary 1`] = `
 "import { fbt } from "fbtee";
-const x = fbt._("{foo}{=m1}", [fbt._param("foo", foo), fbt._implicitParam("=m1", <b>{fbt._("{foo}", null, { hk: "2eNYI0" })}</b>)], { hk: "1TuiI7" });
+const x = fbt._("{foo} {=m2}", [fbt._param("foo", foo), fbt._implicitParam("=m2", <b>{fbt._("{foo}", null, { hk: "3F1ppr" })}</b>)], { hk: "ZVn7V" });
 "
 `;
 
@@ -10146,15 +10151,6 @@ const x = fbt._({
 exports[`compiler transforms valid inputs simple call 1`] = `
 "import { fbt } from "fbtee";
 const x = fbt._("Hello", null, { hk: "3yqxdJ" });
-"
-`;
-
-exports[`compiler transforms valid inputs singular whitespace between consecutive JSX constructs 1`] = `
-"import { fbt } from "fbtee";
-const x = fbt._({
-	"*": { "*": "You can add thesetags to anything." },
-	_1: { _1: "You can add this tag to anything." }
-}, [fbt._plural(count), fbt._plural(count)], { hk: "1kDgt0" });
 "
 `;
 
@@ -10330,6 +10326,7 @@ Commands:
   translate               Translate fbt phrases with provided translations.
   prepare-translations    Prepare translation files from collected strings.
   migrate-locales         Rename locale JSON artifacts between locale styles.
+  migrate-whitespace      Preserve fbtee 6 JSX spacing when upgrading.
 
 Run "fbtee <command> --help" for command-specific options.
 ",
@@ -10390,6 +10387,7 @@ Commands:
   translate               Translate fbt phrases with provided translations.
   prepare-translations    Prepare translation files from collected strings.
   migrate-locales         Rename locale JSON artifacts between locale styles.
+  migrate-whitespace      Preserve fbtee 6 JSX spacing when upgrading.
 
 Run "fbtee <command> --help" for command-specific options.
 ",

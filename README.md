@@ -131,6 +131,18 @@ Give dynamic values meaningful names with `<fbt:param>`. React elements inside a
 
 For repeated values, use `<fbt:same-param>` or `fbt.sameParam()`.
 
+### JSX Whitespace
+
+In `<fbt>` and `<fbs>`, a space between two elements on the same line is significant. A line break next to an element adds no space. Use `{' '}` where you want a space across that break.
+
+```tsx
+<fbt desc="Full name">
+  <fbt:param name="first">{first}</fbt:param> <fbt:param name="last">{last}</fbt:param>
+</fbt>
+```
+
+fbtee collapses repeated spaces by default. Set `preserveWhitespace={true}` to keep repeated spaces after JSX indentation is removed.
+
 ### Plurals and Lists
 
 Describe the singular and plural forms in your source language. fbtee selects the translated form for the locale:
@@ -391,6 +403,19 @@ export default [
 ```
 
 Use `fbtee.configs.strict.rules` to also check for untranslated text.
+
+## Migrating JSX whitespace from fbtee 6
+
+Run this once on source written for fbtee 6, before reformatting it or writing new JSX with the updated whitespace rules. Pass the same source folders or files you use for collection.
+
+```sh
+npx fbtee migrate-whitespace --src src --dry-run
+npx fbtee migrate-whitespace --src src
+```
+
+The preview lists affected files and lines. The second command edits them in place. It inserts explicit spaces where line breaks used to supply them and removes standalone spaces between elements that fbtee 6 ignored. It preserves previous output, including any unwanted spaces before punctuation. Review the diff and correct those separately.
+
+Format the changed files and rerun your usual `fbtee collect` and `fbtee translate` commands. Internal token numbering can change runtime keys even when the text and description stay the same. Rebuilding the catalogs reuses the existing translations.
 
 ## Migration to fbtee 6
 

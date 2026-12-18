@@ -300,8 +300,8 @@ describe('fbt', () => {
         <fbt desc="description">
           <fbt:name gender={viewer.gender} name="name">
             {viewer.name}
-          </fbt:name>
-          clicked on
+          </fbt:name>{' '}
+          clicked on{' '}
           <strong>
             <fbt:pronoun gender={GenderConst[ownerGender]} type="possessive" />
             <a href="#link">

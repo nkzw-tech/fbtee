@@ -312,11 +312,11 @@ const validFixtures = [
     name: 'two adjacent nested implicit phrases',
     source: `import { fbt } from 'fbtee'; const x = <fbt desc="d">
       <div href="#">
-        one
+        one{' '}
         <div href="#">two</div>
       </div>
       <div href="#">
-        three
+        three{' '}
         <div href="#">four</div>
       </div>
     </fbt>;`,
@@ -355,7 +355,7 @@ const validFixtures = [
     check(outputs) {
       for (const [compiler, code] of Object.entries(outputs)) {
         const actualHashes = hashes(code);
-        for (const hash of ['46j2Ai', 'BNUvh', 'qcSj6', '26triK', '283TK8']) {
+        for (const hash of ['46j2Ai', 'BNUvh', '3XmliZ', '1aXHYa', '283TK8']) {
           assert.ok(actualHashes.includes(hash), `${compiler} is missing ${hash}`);
         }
       }
@@ -394,9 +394,9 @@ const validFixtures = [
     name: 'multiline nested implicit aliases',
     source: `import { fbt } from 'fbtee'; const x = <fbt desc="d">
       <div href="#">
-        <div href="#">this is</div>
+        <div href="#">this is</div>{' '}
         a doubly
-      </div>
+      </div>{' '}
       nested test
     </fbt>;`,
   },
@@ -424,18 +424,18 @@ const validFixtures = [
     check(outputs) {
       for (const [compiler, code] of Object.entries(outputs)) {
         assert.match(code, /You can add this tag to anything\./, compiler);
-        assert.match(code, /You can add thesetags to anything\./, compiler);
+        assert.match(code, /You can add these tags to anything\./, compiler);
       }
     },
-    name: 'singular whitespace between consecutive JSX constructs',
+    name: 'explicit spaces between multiline JSX constructs',
     source: `import { fbt } from 'fbtee'; const x = <fbt desc="">
-      You can add
+      You can add{' '}
       <fbt:plural count={count} many="these">
         this
-      </fbt:plural>
+      </fbt:plural>{' '}
       <fbt:plural count={count} many="tags">
         tag
-      </fbt:plural>
+      </fbt:plural>{' '}
       to anything.
     </fbt>;`,
   },
@@ -462,7 +462,7 @@ const validFixtures = [
       <fbt:param name="explicit fbt param">
         <div>
           <fbt desc="d2">
-            explicit fbt param
+            explicit fbt param{' '}
             <div>with a nested implicit param</div>
           </fbt>
         </div>
@@ -473,14 +473,14 @@ const validFixtures = [
     name: 'three levels of implicit JSX',
     source: `import { fbt } from 'fbtee'; const x = <fbt desc="d">
       <div href="#">
-        one
+        one{' '}
         <div href="#">
-          two
+          two{' '}
           <div href="#">test</div>
         </div>
       </div>
       <div href="#">
-        three
+        three{' '}
         <div href="#">four</div>
       </div>
     </fbt>;`,
@@ -808,6 +808,67 @@ const invalidFixtures = [
   },
 ];
 
+describe('JSX whitespace', () => {
+  const a = '<fbt:param name="a">{x}</fbt:param>';
+  const b = '<fbt:param name="b">{y}</fbt:param>';
+
+  test.each([
+    [`${a} ${b}`, '{a} {b}'],
+    [`${a}\n  ${b}`, '{a}{b}'],
+    [`Hello ${a}\n  , welcome back.`, 'Hello {a}, welcome back.'],
+    [`You chose “\r\n  ${a}”.`, 'You chose “{a}”.'],
+    [`One\n  two\n  ${a}\n  three`, 'One two{a}three'],
+  ])('collects and emits %s with JSX spacing', (children, expected) => {
+    for (const tag of ['fbt', 'fbs']) {
+      for (const option of ['', ' preserveWhitespace={true}']) {
+        const body = children.replaceAll('fbt:', tag + ':');
+        const source = `<${tag} desc="d"${option}>${body}</${tag}>`;
+        assert.equal(collectOxc(source).phrases[0].jsfbt.t.text, expected);
+        expect(compileOxc(source)).toContain(`${tag}._("${expected}"`);
+      }
+    }
+  });
+
+  test('collapses inline spaces unless preserveWhitespace is enabled', () => {
+    const body = `${a}   ${b}`;
+    const regular = collectOxc(`<fbt desc="d">${body}</fbt>`);
+    const preserved = collectOxc(`<fbt desc="d" preserveWhitespace>${body}</fbt>`);
+    assert.equal(regular.phrases[0].jsfbt.t.text, '{a} {b}');
+    assert.equal(preserved.phrases[0].jsfbt.t.text, '{a}   {b}');
+  });
+
+  test('leaves a space inside an otherwise empty element untranslated', () => {
+    const source = '<fbt desc="d">A<b> </b>B</fbt>';
+    assert.equal(collectOxc(source).phrases.length, 1);
+    expect(compileOxc(source)).toContain('<b> </b>');
+  });
+
+  test('keeps the space between an element and a parameter', () => {
+    const source = `<fbt desc="d"><b>Landed:</b> ${b}</fbt>`;
+    assert.equal(collectOxc(source).phrases[0].jsfbt.t.text, '{=Landed:} {b}');
+    expect(compileOxc(source)).toContain('fbt._("{=m0} {b}"');
+  });
+
+  test('keeps aliases and hashes stable when a formatter wraps nested JSX', () => {
+    const inline = '<fbt desc="d">See <b><i>A</i> <i>B</i>.</b></fbt>';
+    const wrapped = `<fbt desc="d">
+      See{' '}
+      <b>
+        <i>A</i>{' '}
+        <i>B</i>
+        .
+      </b>
+    </fbt>`;
+    const phrases = collectOxc(wrapped).phrases.map(({ jsfbt }) => jsfbt);
+    assert.equal(phrases[1].t.text, '{=A} {=B}.');
+    assert.deepEqual(
+      phrases,
+      collectOxc(inline).phrases.map(({ jsfbt }) => jsfbt),
+    );
+    assert.deepEqual(hashes(compileOxc(wrapped)), hashes(compileOxc(inline)));
+  });
+});
+
 describe('compiler collection', () => {
   test.each(validFixtures)('collects $name', ({ options, source }) => {
     expect(collectOxc(source, options)).toMatchSnapshot();
@@ -917,6 +978,14 @@ describe('compiler collection', () => {
 });
 
 describe('native CLI', () => {
+  const commands = [
+    'collect',
+    'translate',
+    'prepare-translations',
+    'migrate-locales',
+    'migrate-whitespace',
+  ];
+
   test('collect preserves floating-point subject metadata', () => {
     const directory = mkdtempSync(join(tmpdir(), 'fbtee-subject-'));
     try {
@@ -939,22 +1008,19 @@ describe('native CLI', () => {
     }
   });
 
-  test.each(['collect', 'translate', 'prepare-translations', 'migrate-locales'])(
-    '%s --version exits without running the command',
-    (command) => {
-      const result = spawnSync(
-        process.execPath,
-        [cli, command, '--version', '--definitely-unknown'],
-        { encoding: 'utf8' },
-      );
-      const { version } = JSON.parse(
-        readFileSync(new URL('../packages/fbtee-compiler/package.json', import.meta.url), 'utf8'),
-      );
-      assert.equal(result.status, 0, result.stderr);
-      assert.equal(result.stdout, `${version}\n`);
-      assert.equal(result.stderr, '');
-    },
-  );
+  test.each(commands)('%s --version exits without running the command', (command) => {
+    const result = spawnSync(
+      process.execPath,
+      [cli, command, '--version', '--definitely-unknown'],
+      { encoding: 'utf8' },
+    );
+    const { version } = JSON.parse(
+      readFileSync(new URL('../packages/fbtee-compiler/package.json', import.meta.url), 'utf8'),
+    );
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, `${version}\n`);
+    assert.equal(result.stderr, '');
+  });
 
   test.each([
     { arguments: [], name: 'root help' },
@@ -970,21 +1036,18 @@ describe('native CLI', () => {
     }).toMatchSnapshot();
   });
 
-  test.each(['collect', 'translate', 'prepare-translations', 'migrate-locales'])(
-    '%s help documents only supported native options',
-    (command) => {
-      const result = spawnSync(process.execPath, [cli, command, '--help', '--definitely-unknown'], {
-        encoding: 'utf8',
-      });
-      assert.equal(result.status, 0);
-      assert.match(result.stdout, /fbtee(?: \[options\])?/);
-      assert.doesNotMatch(
-        result.stdout,
-        /--(?:custom-collector|transform|hash-module|generate-fbt-nodes)/,
-      );
-      assert.equal(result.stderr, '');
-    },
-  );
+  test.each(commands)('%s help documents only supported native options', (command) => {
+    const result = spawnSync(process.execPath, [cli, command, '--help', '--definitely-unknown'], {
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /fbtee(?: \[options\])?/);
+    assert.doesNotMatch(
+      result.stdout,
+      /--(?:custom-collector|transform|hash-module|generate-fbt-nodes)/,
+    );
+    assert.equal(result.stderr, '');
+  });
 
   test.each([
     ['--custom-collector', './collector.mjs'],
@@ -1448,6 +1511,96 @@ describe('native CLI', () => {
       expect(readFileSync(join(outputDirectory, 'en-US.json'), 'utf8')).toMatchSnapshot();
     } finally {
       rmSync(directory, { force: true, recursive: true });
+    }
+  });
+
+  test('migrate-whitespace preserves v6 spacing and only edits translated JSX', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'fbtee-whitespace-'));
+    try {
+      const run = (...args) => {
+        const result = spawnSync(process.execPath, [cli, 'migrate-whitespace', ...args], {
+          cwd,
+          encoding: 'utf8',
+        });
+        assert.equal(result.status, 0, result.stderr);
+        return result.stdout;
+      };
+      const file = join(cwd, 'src/App.tsx');
+      const param = '<fbt:param name="user">{user}</fbt:param>';
+      const value = '<fbt:param name="value">{value}</fbt:param>';
+      const cases = [
+        [
+          `<fbt desc="d">Héllo 👋\r\n  ${param}\r\n  again!</fbt>`,
+          `<fbt desc="d">Héllo 👋{' '}\r\n  ${param}{' '}\r\n  again!</fbt>`,
+        ],
+        [`<fbt desc="d">${param} ${value}</fbt>`, `<fbt desc="d">${param}${value}</fbt>`],
+        [
+          `<fbt desc="d"><b>Landed:</b> ${value}</fbt>`,
+          `<fbt desc="d"><b>Landed:</b>${value}</fbt>`,
+        ],
+        [
+          `<fbt desc="d">${param}\n  , hello.</fbt>`,
+          `<fbt desc="d">${param}{' '}\n  , hello.</fbt>`,
+        ],
+        [
+          '<fbs desc="d">See\n<fbs:param name="x">{x}</fbs:param></fbs>',
+          '<fbs desc="d">See{\' \'}\n<fbs:param name="x">{x}</fbs:param></fbs>',
+        ],
+        [
+          '<fbt desc="d"><><b>Click\n<i>here</i></b></></fbt>',
+          `<fbt desc="d"><><b>Click{' '}\n<i>here</i></b></></fbt>`,
+        ],
+        [`fbt([<b>Click\n<i>here</i></b>], 'd')`, `fbt([<b>Click{' '}\n<i>here</i></b>], 'd')`],
+        [
+          `<fbt desc="d">${param}<fbt:plural count={n} many="items">\n item\n</fbt:plural></fbt>`,
+          `<fbt desc="d">${param}<fbt:plural count={n} many="items">{" item"}</fbt:plural></fbt>`,
+        ],
+        [
+          '<fbt desc="d" preserveWhitespace><b>One\n  two</b></fbt>',
+          String.raw`<fbt desc="d" preserveWhitespace><b>{"One\n  two"}</b></fbt>`,
+        ],
+        ['<fbt desc="d">A\n{/* why */}\nB</fbt>', `<fbt desc="d">A{' '}\n{/* why */}\nB</fbt>`],
+      ];
+      const unchanged = [
+        '<span>Outside\n<b>fbtee</b></span>',
+        '(fbt) => <fbt desc="d">Shadowed\n<b>binding</b></fbt>',
+        '<fbt desc="d"><fbt:param name="x"><span>Hi\n<b>there</b></span></fbt:param></fbt>',
+        `<fbt desc="d">Hello{' '}\n${param}&nbsp;${value}</fbt>`,
+        `<fbt desc="d" preserveWhitespace>Hi\n${param}</fbt>`,
+        '<fbt desc="d">Wrap\nplain text</fbt>',
+        '<fbt desc="d"><fbt:plural count={n}>\n item\n</fbt:plural></fbt>',
+      ];
+      const code = (index) => [...cases.map((pair) => pair[index]), ...unchanged].join(';\n');
+      mkdirSync(join(cwd, 'src/node_modules'), { recursive: true });
+      writeFileSync(join(cwd, 'src/node_modules/ignored.jsx'), '<fbt broken');
+      writeFileSync(file, code(0));
+      const args = ['--src', 'src', 'src/App.tsx'];
+      assert.match(run(...args, '--dry-run'), /App\.tsx:1\b/);
+      assert.equal(readFileSync(file, 'utf8'), code(0));
+      run(...args);
+      assert.equal(readFileSync(file, 'utf8'), code(1));
+      assert.match(run(...args), /Applied 0 edits/);
+      assert.equal(readFileSync(file, 'utf8'), code(1));
+    } finally {
+      rmSync(cwd, { force: true, recursive: true });
+    }
+  });
+
+  test('migrate-whitespace checks all inputs before writing', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'fbtee-whitespace-'));
+    try {
+      const source = '<fbt desc="d">Hello\n<b>world</b></fbt>';
+      writeFileSync(join(cwd, 'a.jsx'), source);
+      writeFileSync(join(cwd, 'b.jsx'), '<fbt desc="d">');
+      const result = spawnSync(process.execPath, [cli, 'migrate-whitespace', '--src', '.'], {
+        cwd,
+        encoding: 'utf8',
+      });
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /b\.jsx/);
+      assert.equal(readFileSync(join(cwd, 'a.jsx'), 'utf8'), source);
+    } finally {
+      rmSync(cwd, { force: true, recursive: true });
     }
   });
 

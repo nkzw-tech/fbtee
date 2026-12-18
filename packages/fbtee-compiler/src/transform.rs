@@ -1,3 +1,5 @@
+pub(crate) mod whitespace;
+
 use std::{
     collections::{BTreeMap, BTreeSet},
     sync::OnceLock,
@@ -1512,7 +1514,7 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
                     ))
                 })?
         };
-        let parts = match self.parse_jsx_children(&element.children, module, &options, false) {
+        let parts = match self.parse_jsx_children(&element.children, module, &options) {
             Ok(x) => x,
             Err(e) => return self.fail(e),
         };
@@ -1542,95 +1544,38 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
         children: &[JSXChild<'a>],
         module: ModuleName,
         options: &CallOptions,
-        implicit_context: bool,
     ) -> Result<Vec<Part>, String> {
         let mut parts = vec![];
-        let mut implicit_child_index = 0;
-        let mut last_implicit_child_was_text = false;
-        let mut pending_implicit_whitespace = false;
-        for (child_index, child) in children.iter().enumerate() {
-            match child {
+        for child in children {
+            let parsed = match child {
                 JSXChild::Text(text) => {
-                    let decoded = decode_jsx_entities(text.value.as_str());
-                    if implicit_context {
-                        let whitespace_only = is_collapsible_whitespace_only(&decoded);
-                        if whitespace_only
-                            && child_index > 0
-                            && child_index + 1 < children.len()
-                            && !last_implicit_child_was_text
-                        {
-                            pending_implicit_whitespace = true;
-                        } else {
-                            if !whitespace_only && pending_implicit_whitespace {
-                                implicit_child_index += 1;
-                            }
-                            implicit_child_index += 1;
-                            last_implicit_child_was_text = true;
-                            pending_implicit_whitespace = false;
-                        }
+                    let text = clean_jsx_text(text.value.as_str());
+                    if !text.is_empty() {
+                        push_jsx_part(
+                            &mut parts,
+                            Part::Text(normalize_spaces(&text, options.preserve_whitespace)),
+                        );
                     }
-                    let text = if options.preserve_whitespace {
-                        if implicit_context {
-                            decoded
-                        } else {
-                            clean_jsx_text(&decoded)
-                        }
-                    } else {
-                        normalize_spaces(&decoded, false)
-                    };
-                    if !is_collapsible_whitespace_only(&text) {
-                        parts.push(Part::Text(text));
-                    }
+                    continue;
                 }
-                JSXChild::ExpressionContainer(container) => if let Some(expr) = container.expression.as_expression() {
-                    let parsed = self.parse_contents(expr, module, options)?;
-                    if implicit_context {
-                        implicit_child_index += parsed.len();
-                        last_implicit_child_was_text = false;
-                        pending_implicit_whitespace = false;
-                    }
-                    parts.extend(parsed);
-                },
-                JSXChild::Element(element) => match jsx_element_kind(&element.opening_element.name) {
+                JSXChild::ExpressionContainer(container) => {
+                    let Some(expr) = container.expression.as_expression() else {
+                        continue;
+                    };
+                    self.parse_contents_at(expr, module, options, parts.len())?
+                }
+                JSXChild::Element(element) => match jsx_element_kind(&element.opening_element.name)
+                {
                     Some((child_module, Some(kind))) => {
-                        if child_module != module { return Err(format!("Do not mix fbt and fbs JSX namespaces. Found a different construct inside '<{}>'.", module.name())); }
-                        let parsed = self.parse_jsx_construct(element, module, &kind, options)?;
-                        if implicit_context {
-                            implicit_child_index += parsed.len();
-                            last_implicit_child_was_text = false;
-                            pending_implicit_whitespace = false;
+                        if child_module != module {
+                            return Err(format!("Do not mix fbt and fbs JSX namespaces. Found a different construct inside '<{}>'.", module.name()));
                         }
-                        parts.extend(parsed);
+                        self.parse_jsx_construct(element, module, &kind, options)?
                     }
-                    Some((child_module, None)) => return Err(format!("Do not put <{}> directly inside <{}>. Remove the inner tag or wrap it in a normal JSX element.", child_module.name(), module.name())),
-                    None => {
-                        let name = implicit_param_alias(if implicit_context {
-                            implicit_child_index
-                        } else {
-                            parts.len()
-                        });
-                        let (value, nested, nested_parts) = self.implicit_element_code(element, module, options)?;
-                        parts.push(Part::Param { name, hash_name: Some(implicit_child_hash_name(child, options)), nested, nested_parts, value, variation: ParamVariation::None, variation_key: None, variation_constraint: None, runtime_kind: ParamRuntimeKind::Implicit });
-                        if implicit_context {
-                            implicit_child_index += 1;
-                            last_implicit_child_was_text = false;
-                            pending_implicit_whitespace = false;
-                        }
-                    }
+                    _ => self.implicit_element_part(element, module, options, parts.len())?,
                 },
                 JSXChild::Fragment(fragment) => {
-                    let name = implicit_param_alias(if implicit_context {
-                        implicit_child_index
-                    } else {
-                        parts.len()
-                    });
-                    let (value, nested, nested_parts) = self.implicit_fragment_code(fragment, module, options)?;
-                    parts.push(Part::Param { name, hash_name: Some(implicit_child_hash_name(child, options)), nested, nested_parts, value, variation: ParamVariation::None, variation_key: None, variation_constraint: None, runtime_kind: ParamRuntimeKind::Implicit });
-                    if implicit_context {
-                        implicit_child_index += 1;
-                        last_implicit_child_was_text = false;
-                        pending_implicit_whitespace = false;
-                    }
+                    self.implicit_fragment_part(fragment, module, options, parts.len())?
                 }
                 JSXChild::Spread(_) => {
                     return Err(format!(
@@ -1638,9 +1583,12 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
                         module.name()
                     ));
                 }
+            };
+            for part in parsed {
+                push_jsx_part(&mut parts, part);
             }
         }
-        Ok(compact_text_parts(parts))
+        Ok(parts)
     }
     fn implicit_element_part(
         &mut self,
@@ -1766,7 +1714,7 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
         module: ModuleName,
         options: &CallOptions,
     ) -> Result<(String, Option<NestedPhrase>, Vec<Part>), String> {
-        let parts = self.parse_jsx_children(&element.children, module, options, true)?;
+        let parts = self.parse_jsx_children(&element.children, module, options)?;
         if parts.is_empty() {
             return Ok((self.transformed_element_code(element), None, vec![]));
         }
@@ -1796,7 +1744,7 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
         module: ModuleName,
         options: &CallOptions,
     ) -> Result<(String, Option<NestedPhrase>, Vec<Part>), String> {
-        let parts = self.parse_jsx_children(&fragment.children, module, options, true)?;
+        let parts = self.parse_jsx_children(&fragment.children, module, options)?;
         if parts.is_empty() {
             return Ok((self.transformed_fragment_code(fragment), None, vec![]));
         }
@@ -1851,6 +1799,7 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
         &mut self,
         children: &[JSXChild<'a>],
         module: ModuleName,
+        options: &CallOptions,
     ) -> Result<String, String> {
         let meaningful = children
             .iter()
@@ -1867,7 +1816,10 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
             ));
         }
         match meaningful[0] {
-            JSXChild::Text(text) => Ok(quote(&normalize_spaces(text.value.as_str(), false))),
+            JSXChild::Text(text) => Ok(quote(&normalize_spaces(
+                &clean_jsx_text(text.value.as_str()),
+                options.preserve_whitespace,
+            ))),
             JSXChild::ExpressionContainer(x) => Ok(self.transformed_code(
                 x.expression
                     .as_expression()
@@ -1949,7 +1901,7 @@ impl<'a, 'o> FbteeTransform<'a, 'o> {
                     name: attrs.string("name").ok_or_else(|| {
                         format!("<{}:name> needs attribute 'name'.", module.name())
                     })?,
-                    value: self.jsx_name_value(&element.children, module)?,
+                    value: self.jsx_name_value(&element.children, module, options)?,
                     gender: self.transformed_code(gender),
                     gender_key: Self::variation_key(gender),
                     variation_constraint: variation_constraint("gender", gender),
@@ -4537,12 +4489,6 @@ fn normalize_spaces(value: &str, preserve: bool) -> String {
     out
 }
 
-fn is_collapsible_whitespace_only(value: &str) -> bool {
-    value
-        .chars()
-        .all(|character| character != '\u{00a0}' && character.is_whitespace())
-}
-
 fn decode_jsx_entities(value: &str) -> String {
     let mut output = String::with_capacity(value.len());
     let mut remaining = value;
@@ -4582,26 +4528,27 @@ fn normalize_jsx_param_name(value: &str) -> String {
     }
 }
 fn clean_jsx_text(value: &str) -> String {
-    let normalized = value.replace("\r\n", "\n").replace('\r', "\n");
-    let lines = normalized.split('\n').collect::<Vec<_>>();
-    let last_non_empty = lines
-        .iter()
-        .rposition(|line| line.chars().any(|c| c != ' ' && c != '\t'))
-        .unwrap_or(0);
-    let mut out = String::new();
-    for (i, original) in lines.iter().enumerate() {
-        let mut line = original.replace('\t', " ");
-        if i > 0 {
-            line = line.trim_start_matches(' ').into()
+    let value = decode_jsx_entities(value);
+    if !value.contains(['\r', '\n', '\t']) {
+        return value;
+    }
+    // JSX trims indentation at line breaks, but a single-line space between
+    // children is significant. Join only the lines that still contain text.
+    let value = value.replace('\t', " ");
+    let mut lines = value.split(['\r', '\n']).enumerate().peekable();
+    let mut out = String::with_capacity(value.len());
+    while let Some((index, mut line)) = lines.next() {
+        if index > 0 {
+            line = line.trim_start_matches(' ');
         }
-        if i + 1 < lines.len() {
-            line = line.trim_end_matches(' ').into()
+        if lines.peek().is_some() {
+            line = line.trim_end_matches(' ');
         }
         if !line.is_empty() {
-            out.push_str(&line);
-            if i != last_non_empty {
-                out.push(' ')
+            if !out.is_empty() {
+                out.push(' ');
             }
+            out.push_str(line);
         }
     }
     out
@@ -4610,7 +4557,7 @@ fn jsx_text_content(children: &[JSXChild<'_>]) -> String {
     children
         .iter()
         .map(|x| match x {
-            JSXChild::Text(x) => decode_jsx_entities(x.value.as_str()),
+            JSXChild::Text(x) => clean_jsx_text(x.value.as_str()),
             JSXChild::ExpressionContainer(x) => x
                 .expression
                 .as_expression()
@@ -4628,7 +4575,7 @@ fn jsx_plural_text(children: &[JSXChild<'_>], module: ModuleName) -> Result<Stri
     for child in children {
         match child {
             JSXChild::Text(text) if !text.value.chars().all(char::is_whitespace) => {
-                values.push(decode_jsx_entities(text.value.as_str()));
+                values.push(clean_jsx_text(text.value.as_str()));
             }
             JSXChild::ExpressionContainer(container) => {
                 if let Some(expression) = container.expression.as_expression() {
@@ -4660,38 +4607,22 @@ fn jsx_plural_text(children: &[JSXChild<'_>], module: ModuleName) -> Result<Stri
 fn implicit_param_alias(index: usize) -> String {
     format!("=m{index}")
 }
-fn compact_text_parts(parts: Vec<Part>) -> Vec<Part> {
-    let mut out = vec![];
-    for part in parts {
-        if let Part::Text(text) = part {
-            if let Some(Part::Text(last)) = out.last_mut() {
-                last.push_str(&text)
-            } else {
-                out.push(Part::Text(text))
-            }
-        } else {
-            out.push(part)
-        }
+// Merge adjacent text before assigning the next implicit token alias. Formatters
+// can turn an inline space into a separate {' '} expression when wrapping JSX.
+fn push_jsx_part(parts: &mut Vec<Part>, part: Part) {
+    match (parts.last_mut(), &part) {
+        // Phrases are trimmed. A space on its own inside markup should stay
+        // in the original element instead of creating an empty translation.
+        (None, Part::Text(text)) if text.trim().is_empty() => {}
+        (Some(Part::Text(previous)), Part::Text(text)) => previous.push_str(text),
+        _ => parts.push(part),
     }
-    out
-}
-fn implicit_child_hash_name(child: &JSXChild<'_>, options: &CallOptions) -> String {
-    let text = match child {
-        JSXChild::Element(x) => jsx_implicit_token_text(&x.children, options),
-        JSXChild::Fragment(x) => jsx_implicit_token_text(&x.children, options),
-        _ => String::new(),
-    };
-    let text = normalize_spaces(&text, options.preserve_whitespace)
-        .trim()
-        .replace('{', "[")
-        .replace('}', "]");
-    format!("={text}")
 }
 fn jsx_implicit_token_text(children: &[JSXChild<'_>], options: &CallOptions) -> String {
     let mut out = String::new();
     for child in children {
         match child {
-            JSXChild::Text(x) => out.push_str(&decode_jsx_entities(x.value.as_str())),
+            JSXChild::Text(x) => out.push_str(&clean_jsx_text(x.value.as_str())),
             JSXChild::ExpressionContainer(x) => {
                 if let Some(expr) = x.expression.as_expression() {
                     if let Some(text) = expression_description_text(expr, options) {
@@ -5134,13 +5065,13 @@ mod tests {
     #[test]
     fn preserves_nested_implicit_aliases() {
         let output = transform(
-            "const x = <fbt desc='d'>\n  <div href='#'>\n    <div href='#'>this is</div>\n    a doubly\n  </div>\n  nested test\n</fbt>;",
+            "const x = <fbt desc='d'>\n  <div href='#'>\n    <div href='#'>this is</div>{' '}\n    a doubly\n  </div>{' '}\n  nested test\n</fbt>;",
             FbteeOptions::default(),
         )
         .unwrap();
-        assert!(output.contains("\"{=m1} a doubly\""), "{output}");
-        assert!(output.contains("fbt._implicitParam(\"=m1\""), "{output}");
-        assert!(output.contains("hk: \"1OBj79\""), "{output}");
+        assert!(output.contains("\"{=m0} a doubly\""), "{output}");
+        assert!(output.contains("fbt._implicitParam(\"=m0\""), "{output}");
+        assert!(output.contains("hk: \"3Hxbzm\""), "{output}");
     }
 
     #[test]
@@ -5179,7 +5110,7 @@ mod tests {
             options,
         )
         .unwrap();
-        assert!(output.contains("hk: \"qcSj6\""), "{output}");
+        assert!(output.contains("hk: \"3XmliZ\""), "{output}");
         assert!(output.contains("hk: \"1aXHYa\""), "{output}");
         assert!(output.contains("hk: \"283TK8\""), "{output}");
         assert_eq!(output.matches("fbt._enum(object, ExampleEnum)").count(), 1);
@@ -5223,14 +5154,13 @@ mod tests {
     }
 
     #[test]
-    fn preserves_raw_whitespace_inside_implicit_phrases() {
+    fn preserves_inline_spaces_but_cleans_indentation_in_implicit_phrases() {
         let output = transform(
-            "const x = <fbt desc='d' preserveWhitespace={true}>A <b> C\n D </b> B</fbt>;",
+            "const x = <fbt desc='d' preserveWhitespace={true}>A <b> C  D\n E </b> B</fbt>;",
             FbteeOptions::default(),
         )
         .unwrap();
-        assert!(output.contains("hk: \"l4sBK\""), "{output}");
-        assert!(output.contains("hk: \"1EyZ1Y\""), "{output}");
+        assert!(output.contains(r#"fbt._("C  D E""#), "{output}");
     }
 
     #[test]
@@ -5256,7 +5186,7 @@ mod tests {
               <fbt:param name='explicit fbt param'>
                 <div>
                   <fbt desc='d2'>
-                    explicit fbt param
+                    explicit fbt param{' '}
                     <div>with a nested implicit param</div>
                   </fbt>
                 </div>
@@ -5279,14 +5209,14 @@ mod tests {
         let output = transform(
             "import { fbt } from 'fbtee'; const x = <fbt desc='d'>
               <div href='#'>
-                one
+                one{' '}
                 <div href='#'>
-                  two
+                  two{' '}
                   <div href='#'>test</div>
                 </div>
               </div>
               <div href='#'>
-                three
+                three{' '}
                 <div href='#'>four</div>
               </div>
             </fbt>;",
@@ -5670,7 +5600,7 @@ mod tests {
     #[test]
     fn trims_each_nested_phrase_when_building_contextual_descriptions() {
         let output = transform(
-            "const x = <fbt desc='d'>\n<div href='#'>\none\n<div href='#'>two</div>\n</div>\n<div href='#'>\nthree\n<div href='#'>four</div>\n</div>\n</fbt>;",
+            "const x = <fbt desc='d'>\n<div href='#'>\none{' '}\n<div href='#'>two</div>\n</div>\n<div href='#'>\nthree{' '}\n<div href='#'>four</div>\n</div>\n</fbt>;",
             FbteeOptions::default(),
         )
         .unwrap();
@@ -5695,9 +5625,9 @@ mod tests {
     }
 
     #[test]
-    fn preserves_singular_whitespace_between_jsx_constructs() {
+    fn uses_explicit_spaces_between_multiline_jsx_constructs() {
         let output = transform(
-            "const x = <fbt desc=''>\n  You can add\n  <fbt:plural count={count} many='these'>\n    this\n  </fbt:plural>\n  <fbt:plural count={count} many='tags'>\n    tag\n  </fbt:plural>\n  to anything.\n</fbt>;",
+            "const x = <fbt desc=''>\n  You can add{' '}\n  <fbt:plural count={count} many='these'>\n    this\n  </fbt:plural>{' '}\n  <fbt:plural count={count} many='tags'>\n    tag\n  </fbt:plural>{' '}\n  to anything.\n</fbt>;",
             FbteeOptions::default(),
         )
         .unwrap();
@@ -5706,10 +5636,10 @@ mod tests {
             "{output}"
         );
         assert!(
-            output.contains("You can add thesetags to anything."),
+            output.contains("You can add these tags to anything."),
             "{output}"
         );
-        assert!(output.contains("hk: \"1kDgt0\""), "{output}");
+        assert!(output.contains("hk: \"1KD07i\""), "{output}");
     }
 
     #[test]
@@ -5727,7 +5657,7 @@ mod tests {
         )
         .unwrap();
         assert!(output.contains("fbt._(\"{foo}\", null"), "{output}");
-        assert!(output.contains("hk: \"2eNYI0\""), "{output}");
+        assert!(output.contains("hk: \"3F1ppr\""), "{output}");
     }
 
     #[test]

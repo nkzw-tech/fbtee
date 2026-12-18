@@ -21,6 +21,7 @@ Commands:
   translate               Translate fbt phrases with provided translations.
   prepare-translations    Prepare translation files from collected strings.
   migrate-locales         Rename locale JSON artifacts between locale styles.
+  migrate-whitespace      Preserve fbtee 6 JSX spacing when upgrading.
 
 Run "fbtee <command> --help" for command-specific options.
 "#;
@@ -80,6 +81,15 @@ Options:
       --dry-run  Print changes without writing files
 "#;
 
+const WHITESPACE_HELP: &str = r#"Preserve fbtee 6 spacing before adopting JSX whitespace rules:
+fbtee migrate-whitespace --src <folders or files> [--dry-run]
+
+Options:
+  -h, --help     Show help
+      --src      Source folders or files to migrate in place
+      --dry-run  List affected files and lines without writing
+"#;
+
 const BABEL_CONFIG_FILENAMES: &[&str] = &[
     ".babelignore",
     ".babelrc",
@@ -121,6 +131,7 @@ pub fn run() -> Result<(), String> {
         "translate" => translate_command(args),
         "prepare-translations" => prepare_translations(args),
         "migrate-locales" => migrate_locales(args),
+        "migrate-whitespace" => migrate_whitespace(args),
         _ => {
             eprintln!("Unknown command: {command}\n");
             print!("{ROOT_HELP}");
@@ -300,7 +311,7 @@ fn collect(args: Vec<String>) -> Result<(), String> {
     if !["both", "none", "phrase", "text"].contains(&packager) {
         return Err(format!("Invalid packager '{packager}'."));
     }
-    let source_files = discover_source_files(&root, &sources)?;
+    let source_files = discover_source_files(&root, &sources, Discovery::Source)?;
     let mut files = Vec::new();
     let mut collected_paths = Vec::new();
     for path in source_files {
@@ -393,7 +404,89 @@ fn normalize_collected_subject_numbers(value: &mut Value) {
     }
 }
 
-fn discover_source_files(root: &Path, sources: &[String]) -> Result<Vec<PathBuf>, String> {
+fn migrate_whitespace(args: Vec<String>) -> Result<(), String> {
+    let args = parse_arguments(args, &[], &["src"], &["dry-run"], &[])?;
+    if args.version {
+        println!("{VERSION}");
+        return Ok(());
+    }
+    if args.help {
+        print!("{WHITESPACE_HELP}");
+        return Ok(());
+    }
+    let sources = args.values("src");
+    if sources.is_empty() || sources.iter().any(String::is_empty) {
+        return Err("Specify the source folders or files to migrate with --src.".into());
+    }
+    let root = env::current_dir().map_err(|error| error.to_string())?;
+    let dry_run = args.boolean("dry-run", false);
+    let mut changes = Vec::new();
+    let mut seen = HashSet::new();
+    let mut count = 0;
+    for path in discover_source_files(&root, &sources, Discovery::Migration)? {
+        let filename = display_relative(&root, &path);
+        if !is_source_file(&path) {
+            return Err(format!("Expected a JS, JSX, TS or TSX file: {filename}"));
+        }
+        if !seen.insert(
+            path.canonicalize()
+                .map_err(|e| format!("{filename}: {e}"))?,
+        ) {
+            continue;
+        }
+        let source = fs::read_to_string(&path).map_err(|e| format!("{filename}: {e}"))?;
+        if !source.contains('<') || !contains_fbtee_source(&source) {
+            continue;
+        }
+        let edits = crate::transform::whitespace::migrate(&filename, &source)
+            .map_err(|e| format!("{filename}: {e}"))?;
+        if edits.is_empty() {
+            continue;
+        }
+        count += edits.len();
+        let mut output = String::with_capacity(source.len());
+        let mut cursor = 0;
+        let mut line = 1;
+        let mut last_reported = 0;
+        for (span, replacement) in edits {
+            let start = span.start as usize;
+            let end = span.end as usize;
+            let unchanged = &source[cursor..start];
+            line += unchanged.matches('\n').count();
+            if last_reported != line {
+                println!("{filename}:{line}");
+                last_reported = line;
+            }
+            output.push_str(unchanged);
+            output.push_str(&replacement);
+            line += source[start..end].matches('\n').count();
+            cursor = end;
+        }
+        output.push_str(&source[cursor..]);
+        changes.push((path, output));
+    }
+    if !dry_run {
+        for (path, source) in &changes {
+            write_text(path, source)?;
+        }
+    }
+    let action = if dry_run { "Would apply" } else { "Applied" };
+    println!("{action} {count} edits across {} files.", changes.len());
+    Ok(())
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Discovery {
+    Source,
+    Enums,
+    Migration,
+}
+
+fn discover_source_files(
+    root: &Path,
+    sources: &[String],
+    mode: Discovery,
+) -> Result<Vec<PathBuf>, String> {
     let mut files = Vec::new();
     for source in sources {
         let path = resolve_from(root, source);
@@ -403,7 +496,7 @@ fn discover_source_files(root: &Path, sources: &[String]) -> Result<Vec<PathBuf>
             files.push(path);
             continue;
         }
-        files.extend(discover_directory_files(&path, false)?);
+        files.extend(discover_directory_files(&path, mode)?);
     }
     Ok(files)
 }
@@ -418,7 +511,7 @@ fn discover_enum_manifest(
         if !path.is_dir() {
             continue;
         }
-        let files = discover_directory_files(&path, true)?;
+        let files = discover_directory_files(&path, Discovery::Enums)?;
         for file in files {
             let name = file
                 .file_stem()
@@ -434,7 +527,7 @@ fn discover_enum_manifest(
 // Node's fs.globSync emits files in lexical order within each directory and
 // traverses subdirectories in reverse lexical order. Collection order is part
 // of fbtee's serialized format, so preserve that behavior explicitly.
-fn discover_directory_files(directory: &Path, enums_only: bool) -> Result<Vec<PathBuf>, String> {
+fn discover_directory_files(directory: &Path, mode: Discovery) -> Result<Vec<PathBuf>, String> {
     let mut files = Vec::new();
     let mut directories = Vec::new();
     for entry in fs::read_dir(directory)
@@ -444,10 +537,14 @@ fn discover_directory_files(directory: &Path, enums_only: bool) -> Result<Vec<Pa
         let path = entry.path();
         let file_type = entry.file_type().map_err(|error| error.to_string())?;
         if file_type.is_dir() {
-            directories.push(path);
+            if mode != Discovery::Migration
+                || !matches!(entry.file_name().to_str(), Some("node_modules" | ".git"))
+            {
+                directories.push(path);
+            }
         } else if file_type.is_file()
             && is_source_file(&path)
-            && (!enums_only
+            && (mode != Discovery::Enums
                 || path
                     .file_stem()
                     .is_some_and(|name| name.to_string_lossy().ends_with("$FbtEnum")))
@@ -458,7 +555,7 @@ fn discover_directory_files(directory: &Path, enums_only: bool) -> Result<Vec<Pa
     files.sort_by(|left, right| left.as_os_str().cmp(right.as_os_str()));
     directories.sort_by(|left, right| right.as_os_str().cmp(left.as_os_str()));
     for directory in directories {
-        files.extend(discover_directory_files(&directory, enums_only)?);
+        files.extend(discover_directory_files(&directory, mode)?);
     }
     Ok(files)
 }

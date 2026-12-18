@@ -161,13 +161,13 @@ export default function Example() {
               <fbt desc="example 1">
                 <fbt:param gender={ex1Gender} name="name">
                   <b className="padRight">{ex1Name}</b>
-                </fbt:param>
-                has shared
+                </fbt:param>{' '}
+                has shared{' '}
                 <a className="neatoLink" href="#">
                   <fbt:plural count={ex1Count} many="photos" showCount="ifMany">
                     a photo
                   </fbt:plural>
-                </a>
+                </a>{' '}
                 with you
               </fbt>
             </span>
@@ -234,10 +234,8 @@ export default function Example() {
                   <b className="padRight">
                     <a href="#">{ex2Name}</a>
                   </b>
-                </fbt:param>
-                has a
-                <fbt:enum enum-range={ExampleEnum} value={ex2Object} />
-                to share!{' '}
+                </fbt:param>{' '}
+                has a <fbt:enum enum-range={ExampleEnum} value={ex2Object} /> to share!{' '}
                 <b className="pad">
                   <a href="#">View</a>
                 </b>{' '}
@@ -265,7 +263,7 @@ export default function Example() {
                   ]}
                   name="list"
                 />
-                {'?'}
+                ?
               </fbt>
             </label>
           </fieldset>
