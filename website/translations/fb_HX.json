@@ -577,29 +577,53 @@
         }
       ]
     },
-    "VYsxlkc3OMRSmXhpZzTEtg==": {
+    "ogqiYO01MAFvIjgol0yOCA==": {
       "description": "App setup description",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
-          "translation": "537 up {=fbtee}'s run71m3 70 m4n463 l0c4l35 1n y0ur app. F1r57, 4dd TypeScript 5upp0r7:",
+          "translation": "{=React} {=TypeScript} pr0j3c75 5h0uld 1nclud3 7h3 {=JSX} d3cl4r4710n5 0nc3 1n 4 6l0b4l 7yp3 f1l3 0r 4pp 3n7ry p01n7:",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
-    "ZT8AKH4PUS59Z0KzAYXUBA==": {
-      "description": "In the phrase: \"Set up {=fbtee}'s runtime to manage locales in your app. First, add TypeScript support:\"",
-      "tokens": [],
-      "types": [],
+    "vFJjDw0nyGonJcFqP+DF4g==": {
+      "description": "In the phrase: \"{=React} {=TypeScript} projects should include the {=JSX} declarations once in a global type file or app entry point:\"",
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
-          "translation": "fbtee",
+          "translation": "React",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
+    },
+    "8kqLy3h9yghMWQE+zZDyxA==": {
+      "description": "In the phrase: \"{=React} {=TypeScript} projects should include the {=JSX} declarations once in a global type file or app entry point:\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "TypeScript",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "HpuvLyCjM19J25ucFZ3JNw==": {
+      "description": "In the phrase: \"{=React} {=TypeScript} projects should include the {=JSX} declarations once in a global type file or app entry point:\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "JSX",
+          "variations": {}
+        }
+      ],
+      "types": []
     },
     "AwoXXd9GjL99rG5VteeyiQ==": {
       "description": "LocaleContext setup description",
@@ -1285,17 +1309,53 @@
         }
       ]
     },
-    "3Lme3LwrPYIJ13kApHX5zw==": {
+    "7Q6v1Fn/K7vSqAUn0c4U6A==": {
       "description": "Statically typed description",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
-          "translation": "Fu11 TypeScript 5upp0r7 w17h c0mpil3r v4lid4710n 4nd ESLint plu6in.",
+          "translation": "U53 {=TypeScript} {=JSX} d3cl4r4710n5 4nd m0d3rn {=ESM} m0dul35 f0r 4pp c0d3, c0mm0n 57r1n65, 4nd 3num5.",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
+    },
+    "05BS9sdIH5vhTTPHlk9TGA==": {
+      "description": "In the phrase: \"Use {=TypeScript} {=JSX} declarations and modern {=ESM} modules for app code, common strings, and enums.\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "TypeScript",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "z2lNLYKUaW3goiquSQQVrA==": {
+      "description": "In the phrase: \"Use {=TypeScript} {=JSX} declarations and modern {=ESM} modules for app code, common strings, and enums.\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "JSX",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "10GRy7R0QSPGJ6pqKH3yVg==": {
+      "description": "In the phrase: \"Use {=TypeScript} {=JSX} declarations and modern {=ESM} modules for app code, common strings, and enums.\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "ESM",
+          "variations": {}
+        }
+      ],
+      "types": []
     },
     "z64a79xidr/j2RPVZXNgxQ==": {
       "description": "Feature title",
