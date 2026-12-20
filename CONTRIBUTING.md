@@ -26,3 +26,14 @@ pnpm test
 ```
 
 The example build step is **required** before running tests, as the test suite depends on the generated translation artifacts.
+
+## Publishing to npm
+
+Update the root and package versions together, including the platform packages
+in `packages/fbtee-compiler/npm`. Push a matching `vX.Y.Z` tag on the release commit.
+The [push workflow](.github/workflows/push.yml) builds and tests all eight native
+targets before publishing the packages to npm. If an upload fails, rerun the
+failed job to reuse the same archives.
+
+Configure new packages to trust `nkzw-tech/fbtee`, workflow `push.yml`,
+environment `Release` on npm.

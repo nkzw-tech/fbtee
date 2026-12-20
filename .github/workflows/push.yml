@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   pull_request:
     branches:
       - main
@@ -110,11 +112,13 @@ jobs:
         shell: bash
 
       - name: Smoke test binding
+        env:
+          TARGET: ${{ matrix.settings.target }}
         run: |
           node packages/fbtee-compiler/scripts/prepare-native-smoke.mjs "${{ matrix.settings.package }}"
-          if [[ "${{ matrix.settings.target }}" == *-musl ]]; then
+          if [[ "$TARGET" == *-musl ]]; then
             docker run --rm -v "$PWD:/workspace" -w /workspace node:26-alpine node packages/fbtee-compiler/scripts/smoke-native-install.mjs packages/fbtee-compiler/.native-smoke
-          elif [[ "${{ matrix.settings.target }}" == *-linux-gnu ]]; then
+          elif [[ "$TARGET" == *-linux-gnu ]]; then
             # The binding is linked with napi-rs's glibc 2.17 toolchain. Load and
             # execute it in Debian 11 (glibc 2.31), not on the Ubuntu 24.04 host.
             # npm 10 can omit the platform package's fbtee-native bin link.
@@ -165,7 +169,7 @@ jobs:
       - name: Get pnpm store directory
         id: pnpm-cache
         shell: bash
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@v6
         name: Setup pnpm cache
@@ -194,5 +198,49 @@ jobs:
         working-directory: packages/fbtee-compiler
         run: pnpm assemble:artifacts && pnpm verify:artifacts
 
-      - name: Publish
+      - name: Publish preview
+        if: github.ref_type != 'tag'
         run: pnpx pkg-pr-new publish './packages/*' './packages/fbtee-compiler/npm/*' --compact
+
+      - name: Pack npm release in dependency order
+        if: github.ref_type == 'tag'
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm"
+          pnpm pack -r --filter './packages/**' --pack-destination "$RUNNER_TEMP/npm" --json > "$RUNNER_TEMP/packages.json"
+          jq -e 'length > 0 and all(.[]; "v" + .version == env.GITHUB_REF_NAME)' "$RUNNER_TEMP/packages.json"
+          jq -r '.[] | [.name, (.filename | split("/") | last), .integrity] | @tsv' "$RUNNER_TEMP/packages.json" > "$RUNNER_TEMP/npm/packages.tsv"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: github.ref_type == 'tag'
+        with:
+          name: npm
+          path: ${{ runner.temp }}/npm
+          if-no-files-found: error
+
+  publish-npm:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: publish-npm
+    environment: Release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm
+      - name: Publish to npm
+        run: |
+          while read -r name archive integrity; do
+            # On retry, skip only identical packages already accepted by npm.
+            if published=$(npm view "$name@${GITHUB_REF_NAME#v}" dist.integrity 2>/dev/null); then
+              test "$published" = "$integrity"
+            else
+              npm publish "./$archive" --access public --ignore-scripts
+            fi
+          done < packages.tsv

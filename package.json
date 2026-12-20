@@ -20,7 +20,6 @@
     "oxc": "pnpm --filter @nkzw/fbtee-compiler test",
     "preinstall": "command -v git >/dev/null 2>&1 && git config core.hooksPath git-hooks || exit 0",
     "shear": "command -v cargo-shear >/dev/null 2>&1 || cargo install cargo-shear --version 1.14.1 --locked; cargo shear",
-    "ship": "pnpm --filter @nkzw/fbtee-compiler download:artifacts && pnpm clean && pnpm build:all && pnpm test && pnpm --filter @nkzw/fbtee-compiler assemble:artifacts && pnpm --filter @nkzw/fbtee-compiler verify:artifacts && pnpm publish -r --access public",
     "test": "npm-run-all --parallel lint jest tsc:check lint:format shear",
     "tsc:check": "tsc"
   },
