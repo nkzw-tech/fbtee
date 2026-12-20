@@ -10,6 +10,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   native-bindings:
     name: Oxc binding (${{ matrix.settings.target }})
@@ -53,21 +56,23 @@ jobs:
             build: pnpm --filter @nkzw/fbtee-compiler exec napi build --esm --platform --release --target x86_64-unknown-linux-musl -x
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Use Node.js 26
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12.*
           run_install: false
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           # Keep this exact version aligned with rust-toolchain.toml. Otherwise
           # rustup can install cross-target libraries for a newer patch release
@@ -77,13 +82,13 @@ jobs:
 
       - name: Install Zig
         if: ${{ contains(matrix.settings.target, 'linux') }}
-        uses: mlugg/setup-zig@v2
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
         with:
           version: 0.17.1
 
       - name: Install cargo-zigbuild
         if: ${{ contains(matrix.settings.target, 'linux') }}
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2
         with:
           tool: cargo-zigbuild
 
@@ -129,7 +134,7 @@ jobs:
         shell: bash
 
       - name: Upload binding
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oxc-binding-${{ matrix.settings.target }}
           path: |
@@ -144,34 +149,45 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
-    permissions:
-      contents: read
-      deployments: write
-    strategy:
-      matrix:
-        node-version: [26]
+    outputs:
+      packages: ${{ steps.versions.outputs.packages }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
 
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: ${{ matrix.node-version }}
+          persist-credentials: false
+
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         id: pnpm-install
         with:
           version: 12.*
           run_install: false
+
+      - name: Check package versions and record dependency order
+        if: github.ref_type == 'tag'
+        id: versions
+        shell: bash
+        run: |
+          names=$(pnpm list -r --filter './packages/**' --json | jq -ec '
+            map(select(.private == false)) |
+            select(length > 0 and all(.[]; "v" + .version == env.GITHUB_REF_NAME)) |
+            map(.name)
+          ')
+          echo "packages=$names" >> "$GITHUB_OUTPUT"
 
       - name: Get pnpm store directory
         id: pnpm-cache
         shell: bash
         run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         name: Setup pnpm cache
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
@@ -188,7 +204,7 @@ jobs:
         run: pnpm test
 
       - name: Download Oxc bindings
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: oxc-binding-*
           merge-multiple: true
@@ -202,45 +218,64 @@ jobs:
         if: github.ref_type != 'tag'
         run: pnpx pkg-pr-new publish './packages/*' './packages/fbtee-compiler/npm/*' --compact
 
-      - name: Pack npm release in dependency order
+      - name: Pack npm packages
         if: github.ref_type == 'tag'
+        env:
+          PACKAGES: ${{ steps.versions.outputs.packages }}
+        shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/npm"
-          pnpm pack -r --filter './packages/**' --pack-destination "$RUNNER_TEMP/npm" --json > "$RUNNER_TEMP/packages.json"
-          jq -e 'length > 0 and all(.[]; "v" + .version == env.GITHUB_REF_NAME)' "$RUNNER_TEMP/packages.json"
-          jq -r '.[] | [.name, (.filename | split("/") | last), .integrity] | @tsv' "$RUNNER_TEMP/packages.json" > "$RUNNER_TEMP/npm/packages.tsv"
+          mkdir "$RUNNER_TEMP/packages"
+          for name in $(jq -r '.[]' <<< "$PACKAGES"); do
+            pnpm pack --filter "$name" --out "$RUNNER_TEMP/packages/${name##*/}.tgz"
+          done
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref_type == 'tag'
+        id: upload
         with:
-          name: npm
-          path: ${{ runner.temp }}/npm
+          name: packages
+          path: ${{ runner.temp }}/packages/*.tgz
           if-no-files-found: error
 
   publish-npm:
     if: github.ref_type == 'tag'
+    concurrency: publish-npm
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    concurrency: publish-npm
     environment: Release
     permissions:
-      contents: read
       id-token: write
+
     steps:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: '26'
+          package-manager-cache: false
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: npm
-      - name: Publish to npm
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: packages
+          merge-multiple: true
+
+      - name: Verify and publish the packed packages
+        env:
+          PACKAGES: ${{ needs.build.outputs.packages }}
+        shell: bash
         run: |
-          while read -r name archive integrity; do
-            # On retry, skip only identical packages already accepted by npm.
-            if published=$(npm view "$name@${GITHUB_REF_NAME#v}" dist.integrity 2>/dev/null); then
-              test "$published" = "$integrity"
-            else
-              npm publish "./$archive" --access public --ignore-scripts
+          names=$(jq -er '.[]' <<< "$PACKAGES")
+          for name in $names; do
+            archive="./packages/${name##*/}.tgz"
+            tar -xOf "$archive" package/package.json | jq -e --arg name "$name" '
+              .name == $name and .private != true and ("v" + .version == env.GITHUB_REF_NAME)
+            ' > /dev/null
+          done
+          for name in $names; do
+            archive="./packages/${name##*/}.tgz"
+            if ! npm publish "$archive" --access public --ignore-scripts; then
+              # A retry may encounter packages already published by this run.
+              integrity=$(npm view "$name@${GITHUB_REF_NAME#v}" dist.integrity)
+              test "$integrity" = "sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
             fi
-          done < packages.tsv
+          done
