@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00a6f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe-icon lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #front stop:first-child { stop-color: #62e5ff }
+      #back stop:first-child { stop-color: #bcaaff }
+      stop:last-child { stop-color: #797bff }
+    }
+  </style>
+  <linearGradient id="front" x1=".15" x2=".8" y2="1">
+    <stop stop-color="#389fff"/>
+    <stop offset="1" stop-color="#5444fe"/>
+  </linearGradient>
+  <linearGradient id="back" x1=".8" x2="0" y2="1">
+    <stop stop-color="#9777ff"/>
+    <stop offset="1" stop-color="#5444fe"/>
+  </linearGradient>
+  <path fill="url(#front)" d="M4 24C4 14 11 9 21 9H30V27Q30 45 5 56L16 36H4Z"/>
+  <path fill="url(#back)" d="M34 24C34 14 41 9 51 9H60V27Q60 45 35 56L46 36H34Z"/>
+</svg>

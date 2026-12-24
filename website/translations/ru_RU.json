@@ -1,7 +1,7 @@
 {
   "fb-locale": "ru_RU",
   "translations": {
-    "viJDQYDZ8H2o8EWiGf/l7w==": {
+    "8ClG12iWQ6HmO3xGGbcE9w==": {
       "description": "Scoped runtime heading",
       "status": "translated",
       "tokens": [],
@@ -37,7 +37,7 @@
       ],
       "types": []
     },
-    "6/ZbJcEx19aXKls64qknkg==": {
+    "/hxeZiXHIoJEhFmqzi9iYw==": {
       "description": "Locale switcher button",
       "status": "translated",
       "tokens": [],
@@ -97,7 +97,7 @@
       ],
       "types": []
     },
-    "pOl7oSFgfjVk20HI5NuAaA==": {
+    "YIdbUfkJM37PtHOv97xBjg==": {
       "description": "Get started button label",
       "status": "translated",
       "tokens": [],
@@ -157,7 +157,7 @@
       ],
       "types": []
     },
-    "r332atz0zpj1tPYHA9bxLg==": {
+    "/JlzrKvujXxCtYM+uyA35Q==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -181,7 +181,7 @@
       ],
       "types": []
     },
-    "1s2Ppp4gtg5utziIfKWtug==": {
+    "AHWpmygvVkRcZkB7tP5jhg==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -205,7 +205,7 @@
       ],
       "types": []
     },
-    "9Qp9rwPj9B1F36GjFZqbMQ==": {
+    "gaQWkN8dAsG/4Pb35s717g==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -229,7 +229,7 @@
       ],
       "types": []
     },
-    "hXmKlD2ro3KLyZIwIUvTXg==": {
+    "tSy06vMicvzRhbpELSoVpw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -277,7 +277,7 @@
       ],
       "types": []
     },
-    "uWlp6qxnGSj1kcOcgCAs5A==": {
+    "tnJqXZTK6ComHZhq2JweBA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -349,7 +349,7 @@
       ],
       "types": []
     },
-    "DMCQ1tp7mc+EZ55+71TdUA==": {
+    "LVtnjt1G6rm77lnqli2H3Q==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -385,7 +385,7 @@
       ],
       "types": []
     },
-    "21tQc945B8GUx21VqrgmGQ==": {
+    "F70xECcN3cz0+zsJBXqeaQ==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -409,7 +409,7 @@
       ],
       "types": []
     },
-    "fXyZo7XCtl8HVonWK1x+1w==": {
+    "8aUa3M9vU3GkHo6ix9qKPw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -421,20 +421,20 @@
       ],
       "types": []
     },
-    "WOMth3J1JkwQrN77u4xw3Q==": {
+    "+HiQkPIPCQLTy0INRYffDw==": {
       "description": "Manual installation description",
       "status": "translated",
       "tokens": [],
       "translations": [
         {
-          "translation": "{=Requirements:} {=Node 22+}, {=React 19+} (если используете {=React})",
+          "translation": "{=Requirements:} {=Node 22.12+}, {=React 19+} (если используете {=React})",
           "variations": {}
         }
       ],
       "types": []
     },
-    "b/imRridSx5DnrEDwwPDag==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "Lmdz14T+lq8HpH4eSDadsw==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -529,7 +529,7 @@
       ],
       "types": []
     },
-    "z1GmksAdwHDXNleFA8iZzA==": {
+    "YuVXuYgwWj6a8nP9czgNTA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -565,7 +565,7 @@
       ],
       "types": []
     },
-    "jRRPiI3khD9ur0/Cxq4E8w==": {
+    "aYwFLNUYxcqRuG24l0jx3w==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -757,7 +757,7 @@
       ],
       "types": []
     },
-    "3MmQF/3KhnTBURnswKgLKw==": {
+    "ZewyD/O2AigIfIehCxcvsw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -997,7 +997,7 @@
       ],
       "types": []
     },
-    "wTsBxwyJpkYoQhLh/ugkyw==": {
+    "ITJSds1KziRheySw0lVGgw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -1009,7 +1009,7 @@
       ],
       "types": []
     },
-    "34jivRi0nKqlFsByjvKu9A==": {
+    "Dg73MHEJ8vilwPIq8HUqDA==": {
       "description": "Step number and description",
       "status": "translated",
       "tokens": [],
@@ -1153,7 +1153,7 @@
       ],
       "types": []
     },
-    "u1l+padxcuOpYCLADHjUdQ==": {
+    "3U5ixIJkxAvHlOvB9ERnLA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -1177,7 +1177,7 @@
       ],
       "types": []
     },
-    "J5nwMikYV/gyrtN6N2FRuA==": {
+    "IEFA3VkwgI99A8XfqvXujA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -1741,8 +1741,8 @@
       ],
       "types": []
     },
-    "dzrIE+VeiREJ7Iq1CsZ9lQ==": {
-      "description": "In the phrase: \"{=Expo} App Template\"",
+    "iFOkY07oCn6EfUEZnyY3aw==": {
+      "description": "In the phrase: \"{=Expo} app template\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -1753,20 +1753,20 @@
       ],
       "types": []
     },
-    "CV7YYfL7hsjvWFL/FPR+Pw==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "OL+SKnhqBb+ZgZpuyZVAOw==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
         {
-          "translation": "Node 22+",
+          "translation": "Node 22.12+",
           "variations": {}
         }
       ],
       "types": []
     },
-    "YhefX9ULYjYRY0YMV8GGdg==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "Oiph9rKfnzjAPrgiIZVZ1g==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -1777,8 +1777,8 @@
       ],
       "types": []
     },
-    "MHK26i93R4KqTTM7JM+bQQ==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "XCV8XmxNj/5jjxMT6FvQXQ==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -1825,8 +1825,8 @@
       ],
       "types": []
     },
-    "shICKhjOWpj19uomgG22uw==": {
-      "description": "In the phrase: \"{=ESLint} Plugin\"",
+    "QD/COZzZ+dyESyAWQH9clg==": {
+      "description": "In the phrase: \"{=ESLint} plugin\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -1856,6 +1856,210 @@
       "translations": [
         {
           "translation": "GitHub",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "RRe3xsXu/19sO+uQ7LnlAA==": {
+      "description": "Example link",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Пример",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "W6u1et7A1EJ0Fnfgv1uteg==": {
+      "description": "Hero headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Переводы {=in your JSX.}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AKrL7hhhhfgOh36C02YnBg==": {
+      "description": "In the phrase: \"Translations {=in your JSX.}\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "прямо в JSX.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "MzJ+5g+9Af6CzKmAbX4aZg==": {
+      "description": "Framework overview",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "fbtee извлекает тексты для перевода прямо из кода JavaScript и React без ключей перевода.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "nxZ+8NGHXMlieBGmwGwemQ==": {
+      "description": "Greeting a visitor by name",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Привет, {name}!",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BmbD8Npcqvl3QsgMlzFfkQ==": {
+      "description": "Visitor name field",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Имя",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BYhFQ87Z6EbsJx91OH2BLg==": {
+      "description": "Example language field",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Язык",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "kwStobqe3sxuhbrti8OEsg==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Серверный рендеринг",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AOg6oRf+MTij7WsA8ivfFw==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Написание строк",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "uUJl714h9/wokuR56OH8rA==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Списки",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "rkEiJD518MFBnJze++Nbrw==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Множественное число",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "v3LCQ2iqGyYUoKSkOpGZ1g==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Перечисления",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "UYpYfGWd2dBunmrmw/l9gw==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Местоимения и род",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "3kS1RFk2UkVArZYzfyTjjw==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Общие строки",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "aDRMqxW/qWt041mW/pkrAA==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Обычный текст",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "FGOfLNRfo9Vb3LK5Yf50vQ==": {
+      "description": "Coding agent prompt heading",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Запрос для ИИ-агента",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "Lekd5pjEhFotovKZXcfDhQ==": {
+      "description": "Headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Переход с {=fbt}",
           "variations": {}
         }
       ],

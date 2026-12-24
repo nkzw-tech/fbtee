@@ -1,6 +1,5 @@
 import fbtee from '@nkzw/vite-plugin-fbtee';
 import babel from '@rolldown/plugin-babel';
-import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -10,7 +9,7 @@ export default defineConfig({
     babel({
       presets: [reactCompilerPreset()],
     }),
-    tailwindcss(),
     react(),
   ],
+  resolve: { dedupe: ['react', 'react-dom'] },
 });

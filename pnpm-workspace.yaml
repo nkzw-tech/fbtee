@@ -10,7 +10,6 @@ packages:
 
 allowBuilds:
   '@parcel/watcher': true
-  '@tailwindcss/oxide': true
   unrs-resolver: true
 
 overrides:
@@ -19,3 +18,5 @@ overrides:
   react-is: ^19.3.1
   react@^19: ^19.3.1
   test-exclude>minimatch: ^11.0.13
+minimumReleaseAgeExclude:
+  - '@nkzw/design@1.0.0'

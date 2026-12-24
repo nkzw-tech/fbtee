@@ -1,7 +1,7 @@
 {
   "fb-locale": "he_IL",
   "translations": {
-    "viJDQYDZ8H2o8EWiGf/l7w==": {
+    "8ClG12iWQ6HmO3xGGbcE9w==": {
       "description": "Scoped runtime heading",
       "status": "translated",
       "tokens": [],
@@ -37,7 +37,7 @@
       ],
       "types": []
     },
-    "6/ZbJcEx19aXKls64qknkg==": {
+    "/hxeZiXHIoJEhFmqzi9iYw==": {
       "description": "Locale switcher button",
       "status": "translated",
       "tokens": [],
@@ -97,7 +97,7 @@
       ],
       "types": []
     },
-    "pOl7oSFgfjVk20HI5NuAaA==": {
+    "YIdbUfkJM37PtHOv97xBjg==": {
       "description": "Get started button label",
       "status": "translated",
       "tokens": [],
@@ -121,7 +121,7 @@
       ],
       "types": []
     },
-    "r332atz0zpj1tPYHA9bxLg==": {
+    "/JlzrKvujXxCtYM+uyA35Q==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -133,7 +133,7 @@
       ],
       "types": []
     },
-    "1s2Ppp4gtg5utziIfKWtug==": {
+    "AHWpmygvVkRcZkB7tP5jhg==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -145,7 +145,7 @@
       ],
       "types": []
     },
-    "9Qp9rwPj9B1F36GjFZqbMQ==": {
+    "gaQWkN8dAsG/4Pb35s717g==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -157,7 +157,7 @@
       ],
       "types": []
     },
-    "hXmKlD2ro3KLyZIwIUvTXg==": {
+    "tSy06vMicvzRhbpELSoVpw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -193,7 +193,7 @@
       ],
       "types": []
     },
-    "uWlp6qxnGSj1kcOcgCAs5A==": {
+    "tnJqXZTK6ComHZhq2JweBA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -217,17 +217,17 @@
         }
       ]
     },
-    "DMCQ1tp7mc+EZ55+71TdUA==": {
+    "LVtnjt1G6rm77lnqli2H3Q==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "תבנית לאפליקציית ווב",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
     "+cCnj8bOzMV+WbaBvtN0sg==": {
       "description": "Use template link",
@@ -241,53 +241,53 @@
         }
       ]
     },
-    "21tQc945B8GUx21VqrgmGQ==": {
+    "F70xECcN3cz0+zsJBXqeaQ==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "תבנית לאפליקציית {=Expo}",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
-    "fXyZo7XCtl8HVonWK1x+1w==": {
+    "8aUa3M9vU3GkHo6ix9qKPw==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "התקנה ידנית",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
-    "WOMth3J1JkwQrN77u4xw3Q==": {
+    "+HiQkPIPCQLTy0INRYffDw==": {
       "description": "Manual installation description",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
-          "translation": "{=Requirements:} {=Node 22+}, {=React 19+} (אם משתמשים ב־{=React})",
+          "translation": "{=Requirements:} {=Node 22.12+}, {=React 19+} (אם משתמשים ב־{=React})",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
-    "b/imRridSx5DnrEDwwPDag==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
-      "tokens": [],
-      "types": [],
+    "Lmdz14T+lq8HpH4eSDadsw==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "דרישות:",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
     "6rsQ77+auQMnifojc8qiVA==": {
       "description": "Headline",
@@ -301,29 +301,29 @@
         }
       ]
     },
-    "z1GmksAdwHDXNleFA8iZzA==": {
+    "YuVXuYgwWj6a8nP9czgNTA==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "מדריך שימוש",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
-    "jRRPiI3khD9ur0/Cxq4E8w==": {
+    "aYwFLNUYxcqRuG24l0jx3w==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "הגדרת האפליקציה",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
     "pi/vl6o/HrM10sZlafe75g==": {
       "description": "Before example label",
@@ -349,17 +349,17 @@
         }
       ]
     },
-    "3MmQF/3KhnTBURnswKgLKw==": {
+    "ZewyD/O2AigIfIehCxcvsw==": {
       "description": "Headline",
-      "tokens": [],
-      "types": [],
       "status": "translated",
+      "tokens": [],
       "translations": [
         {
           "translation": "תוכן דינמי",
           "variations": {}
         }
-      ]
+      ],
+      "types": []
     },
     "4r+UzWLdG09uofFvGnED6Q==": {
       "description": "Tab label",
@@ -385,7 +385,7 @@
       ],
       "types": []
     },
-    "wTsBxwyJpkYoQhLh/ugkyw==": {
+    "ITJSds1KziRheySw0lVGgw==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -397,7 +397,7 @@
       ],
       "types": []
     },
-    "34jivRi0nKqlFsByjvKu9A==": {
+    "Dg73MHEJ8vilwPIq8HUqDA==": {
       "description": "Step number and description",
       "status": "translated",
       "tokens": [],
@@ -409,7 +409,7 @@
       ],
       "types": []
     },
-    "u1l+padxcuOpYCLADHjUdQ==": {
+    "3U5ixIJkxAvHlOvB9ERnLA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -421,7 +421,7 @@
       ],
       "types": []
     },
-    "J5nwMikYV/gyrtN6N2FRuA==": {
+    "IEFA3VkwgI99A8XfqvXujA==": {
       "description": "Headline",
       "status": "translated",
       "tokens": [],
@@ -709,8 +709,9 @@
       ],
       "types": []
     },
-    "Fq+fIspwwOqSGCaZaRhRkQ==": {
+    "stZohHWrilzez+uQLHV/4A==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -720,8 +721,9 @@
       ],
       "types": []
     },
-    "i1cu+Iz+LPiih9jPZZu+zA==": {
-      "description": "In the phrase: \"{=fbtee} Features\"",
+    "NnN/FL+6ZOjcoeoraMyCoA==": {
+      "description": "In the phrase: \"{=fbtee} features\"",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -940,8 +942,9 @@
       ],
       "types": []
     },
-    "0UixF6jvC1p8xkmoTBeIlA==": {
+    "kwStobqe3sxuhbrti8OEsg==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -995,8 +998,9 @@
       ],
       "types": []
     },
-    "cf6BwogrpglTRmSC1Of4sg==": {
+    "AOg6oRf+MTij7WsA8ivfFw==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1292,8 +1296,9 @@
       ],
       "types": []
     },
-    "GUpBDaJWUNVaX5iN32iIjg==": {
+    "UYpYfGWd2dBunmrmw/l9gw==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1325,8 +1330,9 @@
       ],
       "types": []
     },
-    "0Rzz4EJjxnsTrIm35amVIg==": {
+    "3kS1RFk2UkVArZYzfyTjjw==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1347,8 +1353,9 @@
       ],
       "types": []
     },
-    "8/9y+lkASmRVl3xr8HkTzA==": {
+    "aDRMqxW/qWt041mW/pkrAA==": {
       "description": "Headline",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1402,8 +1409,9 @@
       ],
       "types": []
     },
-    "55v+0XHYJMCNXwTFS4DMSg==": {
+    "JrVVB7So/7QsjgsYYdWr2Q==": {
       "description": "Step number and description",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1457,8 +1465,9 @@
       ],
       "types": []
     },
-    "mSfNTcq14uD4Fc65kXtRNQ==": {
+    "Qx3ZeBRJvLnixMFGSmsUKQ==": {
       "description": "Step number and description",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1479,8 +1488,9 @@
       ],
       "types": []
     },
-    "JQPsen922KnMrTHuHnc6wQ==": {
+    "FGOfLNRfo9Vb3LK5Yf50vQ==": {
       "description": "Coding agent prompt heading",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1490,8 +1500,9 @@
       ],
       "types": []
     },
-    "zr65hqXzR6hj+hzgydro0A==": {
+    "tTFMBwGBAGZz2M5PWDFk+A==": {
       "description": "Step number and description",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1523,8 +1534,9 @@
       ],
       "types": []
     },
-    "aBAGtfNdTQqefgOspKEYyg==": {
+    "QnxN0AxnvWdsD50x2d4GiQ==": {
       "description": "Step number and description",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1611,8 +1623,9 @@
       ],
       "types": []
     },
-    "BW2/rMou+VAyfCtSIK6Chw==": {
+    "kzZJHRsd6IhVG0M5sl/BVA==": {
       "description": "Feature title",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1677,8 +1690,9 @@
       ],
       "types": []
     },
-    "dE+Ks+Cg5iLSv3vYZNVevA==": {
+    "lvIZpE+i3jujsQ4xJLAchQ==": {
       "description": "Feature title",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1699,8 +1713,9 @@
       ],
       "types": []
     },
-    "BWQ9xV/6ouGDGNuBkEc+3w==": {
+    "R+jmPqOlPkbd0/StjrVI9A==": {
       "description": "Feature title",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1754,8 +1769,9 @@
       ],
       "types": []
     },
-    "cJe5F8pV+CfT6mja3x0jNw==": {
+    "h2t2zecPqhK4fGt09L1IFg==": {
       "description": "Feature title",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -1809,8 +1825,9 @@
       ],
       "types": []
     },
-    "Kst/+lwQRU5e8FLUOBHLCg==": {
+    "je3sfjKP3Q72amKlyXVDow==": {
       "description": "Feature title",
+      "status": "translated",
       "tokens": [],
       "translations": [
         {
@@ -2011,8 +2028,8 @@
       ],
       "types": []
     },
-    "dzrIE+VeiREJ7Iq1CsZ9lQ==": {
-      "description": "In the phrase: \"{=Expo} App Template\"",
+    "iFOkY07oCn6EfUEZnyY3aw==": {
+      "description": "In the phrase: \"{=Expo} app template\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2047,20 +2064,20 @@
       ],
       "types": []
     },
-    "CV7YYfL7hsjvWFL/FPR+Pw==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "OL+SKnhqBb+ZgZpuyZVAOw==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
         {
-          "translation": "Node 22+",
+          "translation": "Node 22.12+",
           "variations": {}
         }
       ],
       "types": []
     },
-    "YhefX9ULYjYRY0YMV8GGdg==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "Oiph9rKfnzjAPrgiIZVZ1g==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2071,8 +2088,8 @@
       ],
       "types": []
     },
-    "MHK26i93R4KqTTM7JM+bQQ==": {
-      "description": "In the phrase: \"{=Requirements:} {=Node 22+}, {=React 19+} (if using {=React})\"",
+    "XCV8XmxNj/5jjxMT6FvQXQ==": {
+      "description": "In the phrase: \"{=Requirements:} {=Node 22.12+}, {=React 19+} (if using {=React})\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2359,8 +2376,8 @@
       ],
       "types": []
     },
-    "shICKhjOWpj19uomgG22uw==": {
-      "description": "In the phrase: \"{=ESLint} Plugin\"",
+    "QD/COZzZ+dyESyAWQH9clg==": {
+      "description": "In the phrase: \"{=ESLint} plugin\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2515,8 +2532,8 @@
       ],
       "types": []
     },
-    "nMdGMqpMt9IxkLq/Yjsfyw==": {
-      "description": "In the phrase: \"Modern {=React} Support\"",
+    "olVo7pS1//hEQ/9GfEi5jQ==": {
+      "description": "In the phrase: \"Modern {=React} support\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2551,8 +2568,8 @@
       ],
       "types": []
     },
-    "8UlJ08jZfyl5SxCHmlSQtw==": {
-      "description": "In the phrase: \"Current {=CLI} Workflow\"",
+    "nXAQ3rMQkba/trVb6REvNw==": {
+      "description": "In the phrase: \"Current {=CLI} workflow\"",
       "status": "translated",
       "tokens": [],
       "translations": [
@@ -2594,6 +2611,90 @@
       "translations": [
         {
           "translation": "GitHub",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "RRe3xsXu/19sO+uQ7LnlAA==": {
+      "description": "Example link",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "דוגמה",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "W6u1et7A1EJ0Fnfgv1uteg==": {
+      "description": "Hero headline",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "תרגומים {=in your JSX.}",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "AKrL7hhhhfgOh36C02YnBg==": {
+      "description": "In the phrase: \"Translations {=in your JSX.}\"",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "ישירות ב־JSX.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "MzJ+5g+9Af6CzKmAbX4aZg==": {
+      "description": "Framework overview",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "fbtee מחלצת טקסט לתרגום ישירות מקוד JavaScript ו־React ללא מפתחות תרגום.",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "nxZ+8NGHXMlieBGmwGwemQ==": {
+      "description": "Greeting a visitor by name",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "שלום, {name}!",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BmbD8Npcqvl3QsgMlzFfkQ==": {
+      "description": "Visitor name field",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "שם",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
+    "BYhFQ87Z6EbsJx91OH2BLg==": {
+      "description": "Example language field",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "שפה",
           "variations": {}
         }
       ],
