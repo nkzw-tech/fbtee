@@ -32,7 +32,7 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:hover {
+main a:hover {
   color: var(--nkzw-accent);
 }
 a:focus-visible {
@@ -43,59 +43,24 @@ a:focus-visible {
   width: min(1120px, 90%);
   margin-inline: auto;
 }
-header {
+.nkzw-header {
   position: sticky;
   top: 0;
   z-index: 4;
   background: color-mix(in srgb, var(--paper) 86%, transparent);
   backdrop-filter: blur(20px);
 }
-.bar,
-.brand,
-.bar nav,
-.github,
-footer,
 .actions {
   display: flex;
   align-items: center;
 }
-.bar {
-  height: 76px;
-  gap: 20px;
-}
-.brand {
-  gap: 8px;
-  font-size: 26px;
-  letter-spacing: -0.06em;
-  font-weight: 750;
-  margin-inline-end: auto;
-}
-[dir='rtl'] .brand {
-  margin-right: 0;
-  margin-left: auto;
-}
-.guideLink {
-  display: none;
-}
-.bar nav {
-  gap: 28px;
-  margin-inline-end: 8px;
-  font-weight: 510;
-  font-size: 14px;
-}
-.bar .language {
+.language {
   color: var(--ink);
   font-size: 14px;
   --nkzw-button-icon: 19px;
 }
-
-.bar .language > svg:last-child {
+.language > svg:last-child {
   width: 12px;
-}
-.github {
-  justify-content: center;
-  width: 32px;
-  height: 36px;
 }
 .hero {
   display: grid;
@@ -441,33 +406,8 @@ h1 span {
 .chapter .nkzw-code-block pre {
   font-size: 13.5px;
 }
-footer {
-  border-top: 1px solid var(--nkzw-border);
-  padding-block: 28px;
-  gap: 24px;
-  font-size: 14px;
-  color: var(--body);
-}
-footer > span {
-  text-wrap: balance;
-}
-footer .brand {
-  font-size: 21px;
-}
-.maintainer {
-  display: inline-block;
-  position: relative;
-  padding-inline-start: var(--nkzw-space-32);
-  line-height: var(--nkzw-space-28);
-  color: var(--ink);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.maintainer img {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  translate: 0 -50%;
+.nkzw-footer {
+  margin-block-start: var(--nkzw-space-48);
 }
 :lang(ar),
 :lang(he) {
@@ -476,9 +416,6 @@ footer .brand {
 @media (max-width: 960px) {
   .hero {
     padding-block: 44px;
-  }
-  .bar nav {
-    gap: 16px;
   }
   .intro p {
     font-size: 17px;
@@ -500,20 +437,6 @@ footer .brand {
 @media (max-width: 780px) {
   .wrap {
     width: min(92%, 620px);
-  }
-  .bar {
-    height: 60px;
-    gap: 12px;
-  }
-  .bar nav {
-    display: none;
-  }
-  .guideLink {
-    display: flex;
-    align-items: center;
-  }
-  .brand {
-    font-size: 22px;
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -596,14 +519,6 @@ footer .brand {
   .chapter h2 {
     font-size: 27px;
   }
-  footer {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  footer > span {
-    order: 1;
-    flex-basis: 100%;
-  }
 }
 
 .preview output:lang(ja) {
@@ -618,13 +533,18 @@ footer .brand {
 }
 
 @media (max-width: 480px) {
-  .bar {
-    gap: 8px;
-  }
-  .bar .language {
-    padding-inline: 6px;
-  }
   .demo .nkzw-code-block pre {
     padding-inline: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .language bdi,
+  .language > svg:last-child {
+    display: none;
+  }
+  .language.nkzw-button {
+    padding: 0;
+    width: 40px;
   }
 }

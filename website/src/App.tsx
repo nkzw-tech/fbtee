@@ -1,11 +1,11 @@
+import '@nkzw/design/nakazawa.css';
 import { Button, DropdownMenu, Holo } from '@nkzw/design';
+import { Footer, Header } from '@nkzw/design/site';
 import { ArrowRightIcon } from '@phosphor-icons/react/ArrowRight';
-import { BookOpenIcon } from '@phosphor-icons/react/BookOpen';
 import { CaretDownIcon } from '@phosphor-icons/react/CaretDown';
-import { GithubLogoIcon } from '@phosphor-icons/react/GithubLogo';
 import { TranslateIcon } from '@phosphor-icons/react/Translate';
 import { fbs, useLocaleContext } from 'fbtee';
-import { type ReactNode, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import AvailableLanguages, {
   getLocaleDirection,
   type AvailableLocale,
@@ -13,18 +13,25 @@ import AvailableLanguages, {
 import Command from './Command.tsx';
 import Demo, { useExample } from './Demo.tsx';
 import Guide from './Guide.tsx';
-import logo from './nakazawa.svg';
 import Ribbon from './Ribbon.tsx';
 
 const github = 'https://github.com/nkzw-tech/fbtee';
+const maintainer = 'Nakazawa Tech';
 const languages = [...AvailableLanguages].map(([value, label]) => ({ label, value }));
 
-function MaintainerLink({ children }: { children: ReactNode }) {
+function Navigation() {
   return (
-    <a className="maintainer" data-nkzw-motion="subtle" dir="ltr" href="https://nakazawa.tech">
-      <img alt="" height="28" src={logo} width="28" />
-      {children}
-    </a>
+    <>
+      <a href="#example">
+        <fbt desc="Example link">Example</fbt>
+      </a>
+      <a href="#getting-started">
+        <fbt desc="Headline">Getting started</fbt>
+      </a>
+      <a href="#app-setup">
+        <fbt desc="Headline">Usage guide</fbt>
+      </a>
+    </>
   );
 }
 
@@ -61,32 +68,19 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <div className="wrap bar">
-          <a className="brand" dir="ltr" href="#">
-            <img alt="" height="36" src="/favicon.svg" width="36" />
+      <Header
+        actions={<SiteLanguage />}
+        brand={
+          <a dir="ltr" href="#">
+            <img alt="" height="30" src="/favicon.svg" width="30" />
             <Holo>fbtee</Holo>
           </a>
-          <nav>
-            <a href="#example">
-              <fbt desc="Example link">Example</fbt>
-            </a>
-            <a href="#getting-started">
-              <fbt desc="Headline">Getting started</fbt>
-            </a>
-            <a href="#app-setup">
-              <fbt desc="Headline">Usage guide</fbt>
-            </a>
-          </nav>
-          <a aria-label={fbs('Usage guide', 'Headline')} className="guideLink" href="#guide">
-            <BookOpenIcon size={21} />
-          </a>
-          <SiteLanguage />
-          <a aria-label="GitHub" className="github" href={github}>
-            <GithubLogoIcon size={24} weight="fill" />
-          </a>
-        </div>
-      </header>
+        }
+        github={github}
+        menuLabel={fbs('Menu', 'Site navigation button')}
+      >
+        <Navigation />
+      </Header>
       <main className="wrap">
         <div className="hero">
           <div className="intro">
@@ -119,18 +113,25 @@ export default function App() {
         <Demo {...example} />
         <Guide />
       </main>
-      <footer className="wrap" id="footer">
-        <a className="brand" dir="ltr" href="#">
-          <img alt="" height="28" src="/favicon.svg" width="28" />
-          fbtee
-        </a>
-        <span>
+      <Footer
+        brand={
+          <a className="nkzw-nakazawa" href="https://nakazawa.tech">
+            <Holo variant="opal">{maintainer}</Holo>
+          </a>
+        }
+        credit={
           <fbt desc="Footer credit">
             Originally created by <bdi>Facebook</bdi> • Maintained by{' '}
-            <MaintainerLink>Nakazawa Tech</MaintainerLink>
+            <a dir="ltr" href="https://nakazawa.tech">
+              Nakazawa Tech
+            </a>
           </fbt>
-        </span>
-      </footer>
+        }
+        github={github}
+        id="footer"
+      >
+        <Navigation />
+      </Footer>
     </>
   );
 }

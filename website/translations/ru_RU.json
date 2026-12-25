@@ -1,6 +1,18 @@
 {
   "fb-locale": "ru_RU",
   "translations": {
+    "7urFNpbTi4P9mVijD8LxwA==": {
+      "description": "Site navigation button",
+      "status": "translated",
+      "tokens": [],
+      "translations": [
+        {
+          "translation": "Меню",
+          "variations": {}
+        }
+      ],
+      "types": []
+    },
     "8ClG12iWQ6HmO3xGGbcE9w==": {
       "description": "Scoped runtime heading",
       "status": "translated",
