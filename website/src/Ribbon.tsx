@@ -1,5 +1,5 @@
 import { Button } from '@nkzw/design';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, startTransition, Suspense, useEffect, useRef, useState } from 'react';
 
 const Warp = lazy(async () => ({ default: (await import('@paper-design/shaders-react')).Warp }));
 
@@ -71,16 +71,16 @@ export default function Ribbon({
       <RibbonInk />
       {greetings.map(([language, text]) => (
         <Button
-          action={() => {
-            changeLanguage(language);
-            document.getElementById('example')?.scrollIntoView({ block: 'nearest' });
-          }}
           aria-controls="example"
           aria-pressed={locale === language}
           className="hello"
           key={language}
           lang={language}
           motion="playful"
+          onClick={() => {
+            startTransition(() => changeLanguage(language));
+            document.getElementById('example')?.scrollIntoView({ block: 'nearest' });
+          }}
         >
           {text}
         </Button>
