@@ -141,6 +141,7 @@ jobs:
             packages/fbtee-compiler/oxc-transform-fbtee.*.node
             packages/fbtee-compiler/fbtee.*
           if-no-files-found: error
+          retention-days: 1
 
   build:
     needs: native-bindings
@@ -236,6 +237,7 @@ jobs:
           name: packages
           path: ${{ runner.temp }}/packages/*.tgz
           if-no-files-found: error
+          retention-days: 1
 
   publish-npm:
     if: github.ref_type == 'tag'
